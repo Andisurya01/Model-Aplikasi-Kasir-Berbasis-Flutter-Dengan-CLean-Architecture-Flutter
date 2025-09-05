@@ -2,14 +2,15 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:project_skripsi/core/constant/colors.dart';
 import 'package:project_skripsi/core/constant/crucial.dart';
+import 'package:project_skripsi/core/widgets/category_list.dart';
 import 'package:project_skripsi/core/widgets/search_input.dart';
 import 'package:project_skripsi/features/inventory/presentation/widgets/product_card.dart';
-import '../controllers/product_controller.dart';
+import '../controllers/inventory_controller.dart';
 
 class Inventory extends StatelessWidget {
   const Inventory({super.key});
 
-  ProductController get controller => Get.find<ProductController>();
+  InventoryController get controller => Get.find<InventoryController>();
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -17,13 +18,45 @@ class Inventory extends StatelessWidget {
       body: Padding(
         padding: const EdgeInsets.all(16.0),
         child: Column(
-          spacing: 16,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          spacing: 8,
           children: [
-            SearchInput(
-              hintText: 'Search',
-              onChanged: (value) {
-                // logika filter produk bisa ditaruh di sini
-                print('Searching: $value');
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              spacing: 8,
+              children: [
+                Expanded(
+                  child: SearchInput(
+                    hintText: 'Search',
+                    onChanged: (value) {
+                      controller.searchInput.value = value;
+                      print('Searching: $value');
+                    },
+                  ),
+                ),
+                ElevatedButton(
+                  onPressed: () {
+                    controller.fetchByCategoryAndSearch();
+                  },
+                  style: ElevatedButton.styleFrom(
+                    // minimumSize: Size.fromHeight(height),
+                    // side: BorderSide(color: AppColors.bluePrimary),
+                    // shape: RoundedRectangleBorder(
+                    //   borderRadius: BorderRadius.circular(12),
+                    // ),
+                    minimumSize: Size(80, 50),
+                    padding: const EdgeInsets.symmetric(vertical: 9),
+                  ),
+                  child: Icon(Icons.search_rounded, size: 28),
+                ),
+              ],
+            ),
+            CategoryList(
+              categories: controller.categories,
+              selectedCategory: controller.selectedCategory,
+              onCategorySelected: (categoryId) {
+                controller.selectedCategory.value = categoryId;
+                controller.fetchByCategoryAndSearch();
               },
             ),
             Obx(() {
@@ -44,7 +77,8 @@ class Inventory extends StatelessWidget {
               }
               return Expanded(
                 child: ListView.separated(
-                  separatorBuilder: (context, index) => const SizedBox(height: 8),
+                  separatorBuilder:
+                      (context, index) => const SizedBox(height: 8),
                   itemCount: controller.products.length,
                   itemBuilder: (_, index) {
                     final product = controller.products[index];
@@ -52,13 +86,17 @@ class Inventory extends StatelessWidget {
                     return ProductCard(
                       imageUrl:
                           "${AppCrucial.baseImageUrl}uploads/1755537440467-759272933.png",
-                      name: product.name,
-                      stock: product.stock,
-                      price: product.price.toString(),
-                      category: "Category",
+                      name: product.name ?? '',
+                      stock: product.stock ?? 0,
+                      price: product.price?.toString() ?? '0',
+                      category: product.category?.name ?? 'Uncategorized',
+                      isActive: product.isActive ?? false,
                       onDetail: () {
                         // Navigate to product detail page
-                        Get.toNamed('/products/${product.id}');
+                        print(
+                          "Navigating to detail page for product ID: ${product.id}",
+                        );
+                        Get.toNamed('/inventory/detail/${product.id}');
                       },
                     );
                     // ListTile(
@@ -73,14 +111,14 @@ class Inventory extends StatelessWidget {
                 ),
               );
             }),
+            ElevatedButton(
+              onPressed: () => Get.toNamed('/inventory/create'),
+              child: const Text('Add Product'),
+            ),
           ],
         ),
       ),
       // ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: () => Get.toNamed('/products/create'),
-        child: Icon(Icons.add),
-      ),
     );
   }
 }

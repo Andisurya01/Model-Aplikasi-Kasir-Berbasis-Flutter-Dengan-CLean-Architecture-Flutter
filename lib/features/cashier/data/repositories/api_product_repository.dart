@@ -1,6 +1,9 @@
-import '../../domain/entities/product.dart';
-import '../../domain/repositories/product_repository.dart';
-import '../datasources/product_api.dart';
+// import '../../domain/entities/product.dart';
+// import '../../domain/repositories/product_repository.dart';
+// import '../datasources/product_api.dart';
+import 'package:project_skripsi/features/cashier/domain/entities/product.dart';
+import 'package:project_skripsi/features/cashier/domain/repositories/product_repository.dart';
+import 'package:project_skripsi/features/cashier/data/datasources/product_api.dart';
 
 class ApiProductRepository implements ProductRepository {
   ApiProductRepository(this.api);
@@ -22,6 +25,12 @@ class ApiProductRepository implements ProductRepository {
   @override
   Future<List<Product>> getProducts() async {
     final list = await api.getProducts();
+    return list.map((e) => _map(e as Map<String, dynamic>)).toList();
+  }
+
+  @override
+  Future<List<Product>> getProductsByCategoryAndSearch(String category, String searchQuery) async {
+    final list = await api.getProductsByCategoryAndSearch(category, searchQuery);
     return list.map((e) => _map(e as Map<String, dynamic>)).toList();
   }
 }

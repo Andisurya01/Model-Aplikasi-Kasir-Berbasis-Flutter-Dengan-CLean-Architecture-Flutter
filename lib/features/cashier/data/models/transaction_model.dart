@@ -6,21 +6,23 @@ import '../../domain/entities/transaction.dart';
 class TransactionModel extends Transaction {
   TransactionModel({
     super.id,
-    required super.paymentType,
-    required super.discount,
+    super.paymentType,
+    super.discount,
     required super.items,
     super.payment,
+    super.cashierName,
   });
-
+  
   factory TransactionModel.fromJson(Map<String, dynamic> json) {
     return TransactionModel(
       id: json['id'],
-      paymentType: json['payment']?['paymentType'] ?? "",
+      paymentType: json['payment']?['paymentType'],
       discount: (json['discount'] ?? 0).toDouble(),
+      cashierName: json['user']?['name'],
       items: (json['items'] as List<dynamic>)
           .map((e) => TransactionItem(
                 productId: e['productId'],
-                productName: e['product']?['name'],
+                productName: e['product']?['name'] ?? "",
                 price: e['price'],
                 quantity: e['quantity'],
                 image: e['product']?['image'],

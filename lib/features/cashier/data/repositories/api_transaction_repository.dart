@@ -21,8 +21,8 @@ class ApiTransactionRepository implements TransactionRepository {
     return result; // langsung return TransactionModel (extends Transaction)
   }
 
-  @override
-  Future<Transaction> getTransactionById(String id) async { // 🔥 baru
-    return await api.getTransactionById(id);
+  Future<TransactionModel> getTransactionById(String id) {
+    return api.getTransactionById(id);
   }
+
 }

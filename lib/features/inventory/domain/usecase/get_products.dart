@@ -1,11 +1,11 @@
 import '../entities/product.dart';
 import '../repositories/product_repository.dart';
 
-class GetProducts {
-  final ProductRepository repository;
-  GetProducts(this.repository);
+class GetProductsAtInventory {
+  final ProductRepositoryInventory repository;
+  GetProductsAtInventory(this.repository);
 
-  Future<List<Product>> call() {
+  Future<List<InventoryProduct>> call() {
     return repository.getProducts();
   }
 }

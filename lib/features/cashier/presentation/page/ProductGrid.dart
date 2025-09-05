@@ -6,35 +6,13 @@ import 'package:project_skripsi/features/cashier/domain/entities/transaction_ite
 import 'package:project_skripsi/features/cashier/presentation/controllers/cashier_product_controller.dart';
 import 'package:project_skripsi/features/cashier/presentation/controllers/transaction_controller.dart';
 import 'package:project_skripsi/features/cashier/presentation/widgets/cart.dart';
-import 'package:project_skripsi/core/widgets/category.dart';
+import 'package:project_skripsi/core/widgets/category_list.dart';
 import 'package:project_skripsi/features/cashier/presentation/widgets/product_card.dart';
 import 'package:project_skripsi/core/widgets/search_input.dart';
 
 class ProductGridPage extends StatelessWidget {
-  final List<Map<String, String>> products = [
-    {
-      'imageUrl': 'https://picsum.photos/150',
-      'name': 'Produk A',
-      'price': 'Rp.100.000',
-    },
-    {
-      'imageUrl': 'https://picsum.photos/150',
-      'name': 'Produk B',
-      'price': 'Rp.150.000',
-    },
-    {
-      'imageUrl': 'https://picsum.photos/150',
-      'name': 'Produk C',
-      'price': 'Rp.200.000',
-    },
-    {
-      'imageUrl': 'https://picsum.photos/150',
-      'name': 'Produk D',
-      'price': 'Rp.250.000',
-    },
-  ];
+  const ProductGridPage({super.key});
 
-  ProductGridPage({super.key});
   CashierProductController get controller =>
       Get.find<CashierProductController>();
 
@@ -43,7 +21,19 @@ class ProductGridPage extends StatelessWidget {
     return Scaffold(
       floatingActionButtonLocation: FloatingActionButtonLocation.endDocked,
       floatingActionButton: ButtonCart(),
-      appBar: AppBar(title: const Text('Produk')),
+      appBar: AppBar(
+        title: const Text('Produk'),
+        leading: Builder(
+          builder: (context) {
+            return IconButton(
+              icon: const Icon(Icons.arrow_back),
+              onPressed: () {
+                Get.offNamed('/main');
+              },
+            );
+          },
+        ),
+      ),
       body: LayoutBuilder(
         builder: (context, constraints) {
           int crossAxisCount;
@@ -59,42 +49,51 @@ class ProductGridPage extends StatelessWidget {
           return Padding(
             padding: const EdgeInsets.all(16),
             child: Column(
-              spacing: 16,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              spacing: 8,
               children: [
-                SearchInput(
-                  hintText: 'Search',
-                  onChanged: (value) {
-                    // logika filter produk bisa ditaruh di sini
-                    print('Searching: $value');
+                SizedBox(
+                  width: double.infinity,
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    spacing: 8,
+                    children: [
+                      Expanded(
+                        child: SearchInput(
+                          hintText: 'Search',
+                          onChanged: (value) {
+                            controller.searchInput.value = value;
+                            print('Searching: $value');
+                          },
+                        ),
+                      ),
+                      ElevatedButton(
+                        onPressed: () {
+                          controller.fetchByCategoryAndSearch();
+                        },
+                        style: ElevatedButton.styleFrom(
+                          // minimumSize: Size.fromHeight(height),
+                          // side: BorderSide(color: AppColors.bluePrimary),
+                          // shape: RoundedRectangleBorder(
+                          //   borderRadius: BorderRadius.circular(12),
+                          // ),
+                          minimumSize: Size(80, 50),
+                          padding: const EdgeInsets.symmetric(vertical: 9),
+                        ),
+                        child: Icon(Icons.search_rounded, size: 28),
+                      ),
+                    ],
+                  ),
+                ),
+                CategoryList(
+                  categories: controller.categories,
+                  selectedCategory: controller.selectedCategory,
+                  onCategorySelected: (categoryId) {
+                    controller.selectedCategory.value = categoryId;
+                    controller.fetchByCategoryAndSearch();
                   },
                 ),
-                Row(
-                  spacing: 8,
-                  children: [
-                    Category(
-                      onPressed: () {
-                        // Handle category selection here
-                        print('Category pressed');
-                      },
-                      title: 'Category',
-                      isSelected: true,
-                    ),
-                    Category(
-                      onPressed: () {
-                        // Handle category selection here
-                        print('Category pressed');
-                      },
-                      title: 'Category',
-                    ),
-                    Category(
-                      onPressed: () {
-                        // Handle category selection here
-                        print('Category pressed');
-                      },
-                      title: 'Category',
-                    ),
-                  ],
-                ),
+                // CategoryList(controller: controller,),
                 Obx(() {
                   if (controller.isLoading.value) {
                     print("Loading products...");
@@ -131,9 +130,6 @@ class ProductGridPage extends StatelessWidget {
                           onAdd: () {
                             final cartController =
                                 Get.find<TransactionController>();
-                            // cartController.fetchTransactionById(
-                            //   product.id,
-                            // );
                             cartController.addToCart(
                               TransactionItem(
                                 productId: product.id,
@@ -141,13 +137,6 @@ class ProductGridPage extends StatelessWidget {
                                 price: product.price,
                                 quantity: 1,
                                 image: product.image ?? '',
-                              ),
-                            );
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              SnackBar(
-                                content: Text(
-                                  '${product.name} ditambahkan ke cart!',
-                                ),
                               ),
                             );
                           },

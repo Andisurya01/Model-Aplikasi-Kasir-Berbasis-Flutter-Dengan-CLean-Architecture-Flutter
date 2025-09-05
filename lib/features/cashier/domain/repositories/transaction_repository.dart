@@ -1,3 +1,5 @@
+import 'package:project_skripsi/features/cashier/data/models/transaction_model.dart';
+
 import '../entities/transaction.dart';
 
 abstract class TransactionRepository {

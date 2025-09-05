@@ -1,23 +1,20 @@
+import 'dart:io';
 import 'package:project_skripsi/features/inventory/domain/entities/product.dart';
 
-abstract class ProductRepository {
-  Future<List<Product>> getProducts();
-  Future<Product> createProduct({
+abstract class ProductRepositoryInventory {
+  Future<List<InventoryProduct>> getProducts();
+  Future<InventoryProduct> createProduct({
     required String name,
     required String description,
     required String categoryId,
     required int price,
     required int stock,
-    String? imagePath,
+    File? imageFile,
   });
-  Future<Product> changeStatus(String id);
-  Future<Product> updateProduct({
-    required String id,
-    String? name,
-    String? description,
-    String? categoryId,
-    int? price,
-    int? stock,
-    String? imagePath,
-  });
+  Future<InventoryProduct> changeStatus(String id);
+  Future<InventoryProduct> updateProduct(InventoryProduct product);
+  Future<InventoryProduct> getProductById(String id);
+  Future<InventoryProduct> addStock(String id, int quantityToAdd);
+  Future<List<InventoryProduct>> getProductsByCategoryAndSearchInventory(String category, String searchQuery);
+
 }

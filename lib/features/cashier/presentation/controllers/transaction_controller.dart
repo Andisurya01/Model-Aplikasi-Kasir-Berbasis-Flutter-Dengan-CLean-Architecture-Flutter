@@ -1,5 +1,8 @@
 import 'package:get/get.dart';
+import 'package:project_skripsi/core/services/socket_services.dart';
+import 'package:project_skripsi/features/cashier/data/models/transaction_model.dart';
 import 'package:project_skripsi/features/cashier/domain/usecases/get_transaction_byId.dart';
+import 'package:project_skripsi/features/cashier/presentation/page/detail_payment.dart';
 import 'package:project_skripsi/features/cashier/presentation/widgets/payment_midtrans.dart';
 import '../../domain/entities/transaction.dart';
 import '../../domain/entities/transaction_item.dart';
@@ -9,12 +12,37 @@ class TransactionController extends GetxController {
   TransactionController(this.createTransaction, this.getTransactionById);
 
   final CreateTransaction createTransaction;
-  final GetTransactionByid getTransactionById;
+  final GetTransactionById getTransactionById;
 
   final transaction = Rxn<Transaction>();
-
+  final transactionId = ''.obs;
   final cartItems = <TransactionItem>[].obs;
   final isLoading = false.obs;
+
+  final socketService = SocketService();
+
+  @override
+  void onInit() {
+    super.onInit();
+    socketService.socket!.on("transaction:update", (data) {
+      print("🎯 Transaction update : $data");
+      Future.microtask(() {
+        Get.snackbar("SOCKET", "Redirecting to detail payment...");
+        Get.off(() => DetailPayment());
+      });
+
+      // fetchTransactionById(transactionId);
+    });
+    socketService.socket!.on("transaction:create", (data) {
+      print("AWWW Transaction create: ${data.total}");
+      // fetchTransactionById(data.toString());
+    });
+
+    socketService.socket!.on("transaction:find", (data) {
+      print("🎯 Transaction find: $data");
+      // fetchTransactionById(data.toString());
+    });
+  }
 
   void addToCart(TransactionItem item) {
     final index = cartItems.indexWhere((e) => e.productId == item.productId);
@@ -80,27 +108,28 @@ class TransactionController extends GetxController {
         items: cartItems,
       );
 
-      // print("Submitting transaction: ${transaction.items} items");
-
       final response = await createTransaction(transaction);
       // print(response);
       print("FUCKING URL: ${response.payment?.redirectUrl}");
 
-      print("Transaction created with ID: ${response}");
+      print("Transaction created with ID: ${response.id}");
       final redirectUrl = response.payment?.redirectUrl;
-
+      final id = response.payment?.transactionId;
+      print("Transaction ID: $id");
+      transactionId.value = id.toString();
+      print(transactionId.value);
       if (redirectUrl != null) {
         cartItems.clear();
-        Get.snackbar("Sukses", "Transaksi berhasil dibuat");
+        // Get.snackbar("Sukses", "Transaksi berhasil dibuat");
         Get.to(() => PaymentWebView(paymentUrl: redirectUrl));
       } else {
         print("No redirect URL found in response");
-        Get.snackbar("Error", "Tidak ada redirect URL dari Midtrans");
+        // Get.snackbar("Error", "Tidak ada redirect URL dari Midtrans");
       }
     } catch (e) {
       print("Error creating transaction: ${e.toString()}");
       print("Error submitTransaction: $e");
-      Get.snackbar("Error", "Gagal membuat transaksi");
+      // Get.snackbar("Error", "Gagal membuat transaksi");
     } finally {
       isLoading.value = false;
     }
@@ -110,14 +139,26 @@ class TransactionController extends GetxController {
     isLoading.value = true;
     try {
       final result = await getTransactionById(id);
-      print(result.payment?.redirectUrl);
+      print("Fetched transaction data: ${result.items.map((item) => item.price).toList()}");
       transaction.value = result;
-      print("Transaction fetched: ${result.id}");
+      print("Transaction ID: ${transaction.value}");
+      transaction.value?.items.forEach((item) {
+        print("Item: ${item.productName}, Price: ${item.price}, Quantity: ${item.quantity}");
+      });
+      print(transaction.value?.cashierName);
     } catch (e) {
-      print("Error fetching transaction: $e");
       Get.snackbar("Error", "Gagal ambil transaksi");
     } finally {
       isLoading.value = false;
     }
+  }
+
+  
+
+  @override
+  void onClose() {
+    socketService.socket?.off("transaction:update");
+    socketService.socket?.off("transaction:find");
+    super.onClose();
   }
 }

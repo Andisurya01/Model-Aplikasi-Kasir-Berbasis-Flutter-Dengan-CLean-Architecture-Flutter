@@ -1,15 +1,34 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:project_skripsi/app/bindings/app_binding.dart';
+import 'package:project_skripsi/app/bindings/auth_binding.dart';
 import 'package:project_skripsi/app/bindings/cashier_binding.dart';
+import 'package:project_skripsi/app/bindings/dashboard_binding.dart';
 import 'package:project_skripsi/app/bindings/inventory_binding.dart';
+import 'package:project_skripsi/core/pages/splash_screen.dart';
+import 'package:project_skripsi/core/services/local_storage_service.dart';
+import 'package:project_skripsi/core/services/socket_services.dart';
 import 'package:project_skripsi/core/theme/theme.dart';
+import 'package:project_skripsi/features/auth/presentation/pages/email_verification.dart';
+import 'package:project_skripsi/features/auth/presentation/pages/login.dart';
+import 'package:project_skripsi/features/auth/presentation/pages/otp.dart';
+import 'package:project_skripsi/features/auth/presentation/pages/reset_password.dart';
 import 'package:project_skripsi/features/cashier/presentation/page/ProductGrid.dart';
 import 'package:project_skripsi/features/cashier/presentation/page/detail_payment.dart';
+import 'package:project_skripsi/features/inventory/presentation/pages/create_product.dart';
+import 'package:project_skripsi/features/inventory/presentation/pages/detail_product.dart';
+import 'package:project_skripsi/features/inventory/presentation/pages/edit_product.dart';
 import 'package:project_skripsi/features/inventory/presentation/pages/inventory.dart';
+import 'package:project_skripsi/features/dashboard/presentation/pages/home.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
-void main() {
-  runApp(const MainApp());
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  final socketService = SocketService();
+  socketService.connect();
+  Get.put(socketService, permanent: true);
+  final prefs = await SharedPreferences.getInstance();
+  Get.put(LocalStorageService(prefs), permanent: true);
+  runApp(MainApp());
 }
 
 class MainApp extends StatelessWidget {
@@ -18,45 +37,65 @@ class MainApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GetMaterialApp(
-      initialBinding: AppBinding(),
       debugShowCheckedModeBanner: false,
       theme: AppTheme.lightTheme,
+      initialBinding: AuthBinding(),
+      initialRoute: '/',
       getPages: [
+        GetPage(name: '/', page: () => const SplashScreen()),
+        GetPage(
+          name: '/main',
+          page: () => Home(),
+          bindings: [DashboardBinding(), CashierBinding(), InventoryBinding()],
+        ),
         GetPage(
           name: '/inventory',
           page: () => const Inventory(),
-          binding: InventoryBinding(),
+          bindings: [InventoryBinding(), CashierBinding()],
         ),
         GetPage(
-          name: '/products',
+          name: '/inventory/detail/:id',
+          page: () => const DetailProductInventory(),
+          bindings: [InventoryBinding()],
+        ),
+        GetPage(
+          name: '/inventory/create',
+          page: () => const CreateProductPage(),
+          bindings: [InventoryBinding()],
+        ),
+        GetPage(
+          name: '/inventory/edit/:id',
+          page: () => const EditProductPage(),
+          bindings: [InventoryBinding()],
+        ),
+        GetPage(
+          name: '/cashier',
           page: () => ProductGridPage(),
-          binding: CashierBinding()
-          // bisa tambahkan binding khusus kalau perlu
+          bindings: [CashierBinding(), AuthBinding()],
         ),
         GetPage(
           name: '/detail_payment',
-          page: () => const DetailPayment(),
+          page: () => DetailPayment(),
           binding: CashierBinding(),
         ),
-      ],
-      home: Center(
-        child: Column(
-          children: [
-            ElevatedButton(
-              onPressed: () => Get.toNamed('/inventory'),
-              child: const Text('Inventory'),
-            ),
-            ElevatedButton(
-              onPressed: () => Get.toNamed('/products'),
-              child: const Text('Cashier'),
-            ),
-            ElevatedButton(
-              onPressed: () => Get.toNamed('/detail_payment'),
-              child: const Text('Detail Payment'),
-            ),
-          ],
+        GetPage(
+          name: '/login',
+          page: () => LoginPage(),
+          binding: AuthBinding(),
         ),
-      ),
+        GetPage(
+          name: '/verification_email',
+          page: () => EmailVerificationPage(),
+          binding: AuthBinding(),
+        ),
+        GetPage(name: '/otp', page: () => OtpPage(), binding: AuthBinding()),
+        GetPage(
+          name: '/reset_password',
+          page: () => ResetPasswordPage(),
+          binding: AuthBinding(),
+        ),
+      ],
+      // Gunakan Obx untuk menampilkan halaman sesuai login
     );
   }
 }

@@ -1,23 +1,24 @@
 import 'package:get/get.dart';
+import 'package:project_skripsi/features/cashier/domain/entities/category.dart';
+import 'package:project_skripsi/features/cashier/domain/usecases/get_categories.dart';
 import 'package:project_skripsi/features/cashier/domain/usecases/get_products.dart';
-import '../../domain/entities/product.dart';
-import '../../domain/repositories/product_repository.dart';
-
+import 'package:project_skripsi/features/cashier/domain/entities/product.dart';
+import 'package:project_skripsi/features/cashier/domain/usecases/get_products_by_category_and_search.dart';
 class CashierProductController extends GetxController {
-  // ProductController(this._repo)
-  //   : createProduct = CreateProduct(_repo);
-  CashierProductController.withUseCase(
-    this._repo,
-    this.getProducts,
-  );
+  CashierProductController(this.getProducts, this.fetchCategories, this.getProductsByCategoryAndSearch);
 
   final GetProducts getProducts;
-  final ProductRepository _repo;
+  final GetCategories fetchCategories;
+  final CashierGetProductsByCategoryAndSearch getProductsByCategoryAndSearch;
 
   final products = <Product>[].obs;
+  final categories = <Category>[].obs;
+  final selectedCategory = "".obs;
   final isLoading = false.obs;
 
   final errorMessage = RxnString();
+
+  final searchInput = "".obs;
 
   final nameCtrl = ''.obs;
   final descCtrl = ''.obs;
@@ -30,7 +31,9 @@ class CashierProductController extends GetxController {
   void onInit() {
     super.onInit();
     print("ProductController initialized");
-    fetch();
+    // fetch();
+    fetchByCategoryAndSearch();
+    getCategories();
   }
 
   Future<void> fetch() async {
@@ -38,12 +41,46 @@ class CashierProductController extends GetxController {
     errorMessage.value = null;
     try {
       print("Fetching products... : ${products}");
-      products.assignAll(await _repo.getProducts());
+      products.assignAll(await getProducts());
       print("Products fetched: ${products}");
     } catch (e) {
       errorMessage.value = 'Gagal memuat produk';
     } finally {
       isLoading.value = false;
+    }
+  }
+
+  Future<void> fetchByCategoryAndSearch() async {
+    isLoading.value = true;
+    errorMessage.value = null;
+    try {
+      print("Fetching products by category and search... : ${products}");
+      print("Selected Category: ${selectedCategory.value}, Search Input: ${searchInput.value}");
+      products.assignAll(await getProductsByCategoryAndSearch(selectedCategory.value, searchInput.value));
+      print("Products fetched: ${products}");
+    } catch (e) {
+      errorMessage.value = 'Gagal memuat produk';
+    } finally {
+      isLoading.value = false;
+    }
+  }
+
+  void selectCategory(String categoryId) {
+    if (selectedCategory.value == categoryId) {
+      selectedCategory.value = "";
+      print("Category deselected : $categoryId");
+    } else {
+      selectedCategory.value = categoryId;
+      print("Category selected : $categoryId");
+    }
+  }
+
+  Future<void> getCategories() async {
+    try {
+      final response = await fetchCategories();
+      categories.assignAll(response);
+    } catch (e) {
+      errorMessage.value = 'Gagal memuat kategori';
     }
   }
 }

@@ -2,12 +2,15 @@ import 'dart:convert';
 
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
+import 'package:get/get.dart';
+import 'package:project_skripsi/features/auth/presentation/controllers/auth_controller.dart';
 import 'package:project_skripsi/features/cashier/domain/entities/payment.dart';
 import '../models/transaction_model.dart';
 
 class TransactionApi {
-  final Dio dio;
   TransactionApi(this.dio);
+  final Dio dio;
+  AuthController authController = Get.find<AuthController>();
 
   Future<TransactionModel> createTransaction(
     TransactionModel transaction,
@@ -18,8 +21,7 @@ class TransactionApi {
       options: Options(
         headers: {
           'Content-Type': 'application/json',
-          'Authorization':
-              'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjdiOWIzNzFlLTU3NWUtNGRmNy1hMzg2LTYwZWZkZTljNGQxMiIsImlhdCI6MTc1NTcxMjUyMSwiZXhwIjoxNzU1NzQ4NTIxfQ.9AF_sA1Q_reK5BTGB1cLP3WGCB3blYQWdM_wHz2aOMU',
+          'Authorization': 'Bearer ${authController.storage.getToken() ?? ''}',
         },
       ),
     );
@@ -49,16 +51,21 @@ class TransactionApi {
 
   Future<TransactionModel> getTransactionById(String id) async {
     // 🔥 baru
-    if (kDebugMode) {
-      print("Fetching transaction by ID: $id");
-    }
-    final response = await dio.get(
-      "/transactions/17769589-98c4-4c2b-aea8-e542a9e9158c",
+    print("Fetching transaction by ID di api: $id");
+    final response = await dio.get("/transactions/$id");
+    
+    print("DEBUG: Transaction API response: ${response.data["id"]}");
+    print("DEBUG: Transaction API response: ${response.data}");
+    print("DEBUG: Transaction API response: ${response.statusCode}");
+    print("DEBUG: Transaction API response: ${response.extra}");
+    debugPrint(
+      "Get Transaction by ID Response: ${jsonEncode(response.data)}",
+      wrapWidth: 1024,
     );
-    // debugPrint(
-    //   "Get Transaction by ID Response: ${jsonEncode(response.data)}",
-    //   wrapWidth: 1024,
-    // );
-    return TransactionModel.fromJson(response.data);
+    final result = TransactionModel.fromJson(response.data);
+    print("RESULT TYPE: ${result.runtimeType}");
+    print("RESULT PAYMENT TYPE: ${result.payment.runtimeType}");
+
+    return result;
   }
 }

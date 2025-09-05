@@ -18,22 +18,17 @@ class Category extends StatelessWidget {
     return TextButton(
       onPressed: onPressed,
       style: TextButton.styleFrom(
-        backgroundColor: isSelected 
-            ? AppColors.blueQuinary 
-            : AppColors.backgroundWhite,
-        padding: const EdgeInsets.symmetric(
-          vertical: 0,
-          horizontal: 8,
-        ),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(8),
-        ),
+        backgroundColor:
+            isSelected ? AppColors.blueQuinary : AppColors.backgroundWhite,
+        padding: EdgeInsets.symmetric(vertical: 4, horizontal: 8),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+        minimumSize: Size(0, 0),
       ),
       child: Text(
         title,
-        style: Theme.of(context).textTheme.titleLarge?.copyWith(
-              color: AppColors.textColorPrimary,
-            ),
+        style: Theme.of(
+          context,
+        ).textTheme.titleLarge?.copyWith(color: AppColors.textColorPrimary),
       ),
     );
   }

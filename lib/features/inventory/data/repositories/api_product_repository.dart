@@ -1,17 +1,21 @@
+import 'dart:io';
+
+import 'package:project_skripsi/features/inventory/data/models/product.dart';
+
 import '../../domain/entities/product.dart';
 import '../../domain/repositories/product_repository.dart';
 import '../datasources/product_api.dart';
 
-class ApiProductRepository implements ProductRepository {
-  ApiProductRepository(this.api);
-  final ProductApi api;
+class ApiProductRepositoryInventory implements ProductRepositoryInventory {
+  ApiProductRepositoryInventory(this.api);
+  final ProductApiInventory api;
 
-  Product _map(Map<String, dynamic> j) => Product(
+  InventoryProduct _map(Map<String, dynamic> j) => InventoryProduct(
     id: j['id'] as String,
     name: j['name'] as String,
     description: j['description'] as String,
     categoryId: j['categoryId'] as String,
-    image: j['image'] as String?,
+    imageUrl: j['image'] as String?,
     price: (j['price'] as num).toInt(),
     stock: (j['stock'] as num).toInt(),
     isActive: j['isActive'] as bool,
@@ -20,19 +24,19 @@ class ApiProductRepository implements ProductRepository {
   );
 
   @override
-  Future<List<Product>> getProducts() async {
+  Future<List<InventoryProduct>> getProducts() async {
     final list = await api.getProducts();
     return list.map((e) => _map(e as Map<String, dynamic>)).toList();
   }
 
   @override
-  Future<Product> createProduct({
-    required String name,
-    required String description,
-    required String categoryId,
-    required int price,
-    required int stock,
-    String? imagePath,
+  Future<InventoryProduct> createProduct({
+    String? name,
+    String? description,
+    String? categoryId,
+    int? price,
+    int? stock,
+    File? imageFile,
   }) async {
     final data = await api.createProduct({
       'name': name,
@@ -40,32 +44,54 @@ class ApiProductRepository implements ProductRepository {
       'categoryId': categoryId,
       'price': price,
       'stock': stock,
-    }, imagePath: imagePath);
+    }, imageFile: imageFile);
     return _map(data);
   }
 
   @override
-  Future<Product> changeStatus(String id) async =>
-      _map(await api.changeStatus(id));
+  Future<InventoryProductModel> changeStatus(String id) async {
+    return await api.changeStatus(id);
+  }
 
   @override
-  Future<Product> updateProduct({
-    required String id,
-    String? name,
-    String? description,
-    String? categoryId,
-    int? price,
-    int? stock,
-    String? imagePath,
-  }) async {
-    final payload = <String, dynamic>{
-      if (name != null) 'name': name,
-      if (description != null) 'description': description,
-      if (categoryId != null) 'categoryId': categoryId,
-      if (price != null) 'price': price,
-      if (stock != null) 'stock': stock,
-    };
-    final data = await api.updateProduct(id, payload, imagePath: imagePath);
-    return _map(data);
+  Future<InventoryProduct> updateProduct(InventoryProduct product) async {
+    final model = InventoryProductModel(
+      id: product.id,
+      name: product.name,
+      description: product.description,
+      categoryId: product.categoryId,
+      price: product.price,
+      stock: product.stock
+    );
+
+    final data = await api.updateProduct(model);
+    return InventoryProduct(
+      id: data.id,
+      statusCode: data.statusCode,
+    );
+  }
+
+  @override
+  Future<InventoryProduct> getProductById(String id) async {
+    return await api.getProductById(id);
+  }
+
+  @override
+  Future<InventoryProductModel> addStock(String id, int quantityToAdd) async {
+    return await api.addStock(id, quantityToAdd);
+  }
+
+  @override
+  Future<List<InventoryProduct>> getProductsByCategoryAndSearchInventory(
+    String category,
+    String searchQuery,
+  ) async {
+    final list = await api.getProductsByCategoryAndSearchInventory(
+      category,
+      searchQuery,
+    );
+    print("DEBUG: Retrieved ${list.length} products from API");
+    return list.map((m) => m.toEntity()).toList();
+
   }
 }

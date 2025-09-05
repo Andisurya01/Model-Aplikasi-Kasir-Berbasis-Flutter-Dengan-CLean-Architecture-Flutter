@@ -15,4 +15,20 @@ class ProductApi {
       rethrow;
     }
   }
+
+  Future<List<dynamic>> getProductsByCategoryAndSearch(String category, String searchQuery) async {
+    print("DEBUG: getProductsByCategoryAndSearch called with category=$category, searchQuery=$searchQuery");
+    try {
+      print("DEBUG: Fetching products from API ${_dio.options.baseUrl}");
+      final response = await _dio.post("/products/search", queryParameters: {
+        "category": category,
+        "search": searchQuery,
+      });
+      print("DEBUG: Dio response ${response.data}");
+      return response.data;
+    } catch (e) {
+      print("DEBUG: Dio error $e");
+      rethrow;
+    }
+  }
 }

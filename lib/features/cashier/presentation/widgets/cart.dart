@@ -5,7 +5,9 @@ import 'package:project_skripsi/features/cashier/presentation/controllers/transa
 import 'package:project_skripsi/features/cashier/presentation/widgets/product_cart_card.dart';
 
 class ButtonCart extends StatelessWidget {
-  const ButtonCart({super.key});
+  ButtonCart({super.key});
+  final TransactionController transactionController =
+      Get.find<TransactionController>();
 
   @override
   Widget build(BuildContext context) {
@@ -19,10 +21,9 @@ class ButtonCart extends StatelessWidget {
           onPressed: () {
             final cartController = Get.find<TransactionController>();
             showModalBottomSheet(
-              barrierColor: AppColors.backgroundDark.withOpacity(0.2),
-              backgroundColor: Color.fromARGB(0, 255, 255, 255),
               context: context,
               isScrollControlled: true,
+              backgroundColor: Colors.transparent,
               builder: (_) {
                 return Obx(
                   () => Container(
@@ -37,67 +38,82 @@ class ButtonCart extends StatelessWidget {
                       ),
                     ),
                     child: Column(
-                      spacing: 8,
+                      mainAxisSize: MainAxisSize.min, // tinggi mengikuti isi
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
-                        Expanded(
-                          child: ListView.separated(
-                            separatorBuilder: (context, index) {
-                              return const SizedBox(height: 8);
-                            },
+                        // Daftar produk
+                        if (cartController.cartItems.isNotEmpty)
+                          ListView.separated(
+                            shrinkWrap: true, // biar fit ke konten
+                            physics:
+                                const NeverScrollableScrollPhysics(), // disable scroll dalam list kecil
+                            separatorBuilder:
+                                (context, index) => const SizedBox(height: 8),
                             itemCount: cartController.cartItems.length,
                             itemBuilder: (context, index) {
                               final item = cartController.cartItems[index];
                               return ProductCartCard(item: item);
                             },
                           ),
-                        ),
+
+                        const SizedBox(height: 12),
+
+                        // Total
                         Container(
+                          width: double.minPositive,
+                          padding: EdgeInsets.symmetric(vertical: 4, horizontal: 8),
                           decoration: BoxDecoration(
-                            color: AppColors.backgroundLight,
+                            color: AppColors.backgroundWhite,
+                            borderRadius: BorderRadius.circular(8),
+                            
                           ),
                           child: Text(
-                            "Total Rp.100.000",
+                            "Total Rp.${cartController.cartItems.fold(0, (sum, item) => sum + (item.price * item.quantity))}",
                             textAlign: TextAlign.right,
-                            style: TextStyle(
-                              fontSize: 16,
+                            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                               color: AppColors.textColorPrimary,
                               fontWeight: FontWeight.bold,
                             ),
                           ),
                         ),
+
+                        const SizedBox(height: 12),
+
+                        // Tombol
                         Row(
-                          // spacing: 8,
                           children: [
                             Expanded(
                               child: SizedBox(
                                 height: 50,
                                 child: OutlinedButton(
-                                  onPressed: () {
-                                    Navigator.pop(
-                                      context,
-                                    ); // close bottom sheet
-                                  },
+                                  onPressed: () => Navigator.pop(context),
                                   child: const Text("Cancel"),
                                 ),
                               ),
                             ),
-                            const SizedBox(width: 12), // jarak antar tombol
+                            const SizedBox(width: 12),
                             Expanded(
                               child: SizedBox(
                                 height: 50,
                                 child: ElevatedButton(
                                   onPressed: () {
-                                    // checkout logic
-                                    // cartController.printCart();
-                                    cartController.submitTransaction();
-                                    
+                                    transactionController.cartItems.isNotEmpty
+                                        ? cartController.submitTransaction()
+                                        : null;
                                   },
+                                  style: ElevatedButton.styleFrom(
+                                    backgroundColor:
+                                        cartController.cartItems.isNotEmpty
+                                            ? AppColors.primary
+                                            : AppColors.backgroundLight,
+                                  ),
                                   child: const Text("Checkout"),
                                 ),
                               ),
                             ),
                           ],
                         ),
+
                         const SizedBox(height: 16),
                       ],
                     ),
@@ -107,27 +123,35 @@ class ButtonCart extends StatelessWidget {
             );
           },
         ),
-        Positioned(
-          right: -4,
-          top: -4,
-          child: Container(
-            padding: const EdgeInsets.all(4),
-            decoration: const BoxDecoration(
-              color: Colors.white, // background badge
-              shape: BoxShape.circle,
-            ),
-            constraints: const BoxConstraints(minWidth: 20, minHeight: 20),
-            child: Center(
-              child: Text(
-                '1',
-                style: const TextStyle(
-                  color: Colors.black,
-                  fontSize: 12,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-            ),
-          ),
+        Obx(
+          () =>
+              transactionController.cartItems.isNotEmpty
+                  ? Positioned(
+                    right: -4,
+                    top: -4,
+                    child: Container(
+                      padding: const EdgeInsets.all(4),
+                      decoration: const BoxDecoration(
+                        color: Colors.white, // background badge
+                        shape: BoxShape.circle,
+                      ),
+                      constraints: const BoxConstraints(
+                        minWidth: 20,
+                        minHeight: 20,
+                      ),
+                      child: Center(
+                        child: Text(
+                          '${transactionController.cartItems.length}',
+                          style: const TextStyle(
+                            color: Colors.black,
+                            fontSize: 12,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ),
+                    ),
+                  )
+                  : SizedBox.shrink(),
         ),
       ],
     );

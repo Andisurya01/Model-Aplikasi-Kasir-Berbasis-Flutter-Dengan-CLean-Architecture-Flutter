@@ -12,14 +12,4 @@ class TransactionItem {
     required this.quantity,
     this.image,
   });
-
-  factory TransactionItem.fromJson(Map<String, dynamic> json) {
-    return TransactionItem(
-      productId: json['productId'] ?? "",
-      productName: json['product']?['name'] ?? "",
-      price: json['price'] ?? 0,
-      quantity: json['quantity'] ?? 0,
-      image: json['product']?['image'], // boleh null
-    );
-  }
 }

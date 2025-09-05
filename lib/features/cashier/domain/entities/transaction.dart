@@ -4,17 +4,19 @@ import 'payment.dart';
 
 class Transaction {
   final String? id;
-  final String paymentType;
-  final double discount;
+  final String? paymentType;
+  final double? discount;
   final List<TransactionItem> items;
   final Payment? payment;
+  final String? cashierName;
 
   Transaction({
     this.id,
-    required this.paymentType,
-    required this.discount,
+    this.paymentType,
+    this.discount,
     required this.items,
     this.payment,
+    this.cashierName
   });
 }
 

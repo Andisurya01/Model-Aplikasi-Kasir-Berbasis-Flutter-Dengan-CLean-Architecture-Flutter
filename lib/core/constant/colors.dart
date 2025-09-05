@@ -9,6 +9,7 @@ class AppColors {
   static final Color backgroundWhite = Color(0xFFFFFFFF);
   static final Color backgroundLight = Color(0xFFF8FAFC);
   static final Color backgroundDark = Color(0xFF1A202C);
+  static final Color backgroundGrey = Color(0xFFD9D9D9);
 
   static final Color bluePrimary = Color(0xFF0066FF);
   static final Color blueSecondary = Color(0xFF1D4ED8);
