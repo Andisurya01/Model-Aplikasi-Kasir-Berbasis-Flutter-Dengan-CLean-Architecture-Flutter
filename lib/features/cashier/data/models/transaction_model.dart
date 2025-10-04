@@ -11,6 +11,7 @@ class TransactionModel extends Transaction {
     required super.items,
     super.payment,
     super.cashierName,
+    super.totalData = 0,
   });
   
   factory TransactionModel.fromJson(Map<String, dynamic> json) {
@@ -31,6 +32,30 @@ class TransactionModel extends Transaction {
       payment: json['payment'] != null
           ? Payment.fromJson(json['payment'])
           : null,
+      totalData: json['totalData'] ?? 0,
+    );
+  }
+
+
+  factory TransactionModel.fromJsonForPendingTransactions(Map<String, dynamic> json) {
+    return TransactionModel(
+      id: json['data']['id'],
+      paymentType: json['data']['payment']?['paymentType'],
+      discount: (json['data']['discount'] ?? 0).toDouble(),
+      cashierName: json['data']['user']?['name'],
+      items: (json['data']['items'] as List<dynamic>)
+          .map((e) => TransactionItem(
+                productId: e['productId'],
+                productName: e['product']?['name'] ?? "",
+                price: e['price'],
+                quantity: e['quantity'],
+                image: e['product']?['image'],
+              ))
+          .toList(),
+      payment: json['data']['payment'] != null
+          ? Payment.fromJson(json['data']['payment'])
+          : null,
+      totalData: json['total'] ?? 0,
     );
   }
 

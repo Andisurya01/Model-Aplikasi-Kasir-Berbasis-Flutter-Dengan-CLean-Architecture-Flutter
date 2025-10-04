@@ -1,6 +1,8 @@
 import 'package:get/get.dart';
+import 'package:intl/intl.dart';
 import 'package:project_skripsi/core/services/socket_services.dart';
-import 'package:project_skripsi/features/cashier/data/models/transaction_model.dart';
+import 'package:project_skripsi/core/utils/api_failure.dart';
+import 'package:project_skripsi/features/cashier/domain/usecases/get_pending_transaction.dart';
 import 'package:project_skripsi/features/cashier/domain/usecases/get_transaction_byId.dart';
 import 'package:project_skripsi/features/cashier/presentation/page/detail_payment.dart';
 import 'package:project_skripsi/features/cashier/presentation/widgets/payment_midtrans.dart';
@@ -9,21 +11,45 @@ import '../../domain/entities/transaction_item.dart';
 import '../../domain/usecases/create_transaction.dart';
 
 class TransactionController extends GetxController {
-  TransactionController(this.createTransaction, this.getTransactionById);
+  TransactionController(
+    this.createTransaction,
+    this.getTransactionById,
+    this.getPendingTransaction,
+  );
 
   final CreateTransaction createTransaction;
   final GetTransactionById getTransactionById;
+  final GetPendingTransaction getPendingTransaction;
 
   final transaction = Rxn<Transaction>();
+  final pendingTransactions = <Transaction>[].obs;
   final transactionId = ''.obs;
   final cartItems = <TransactionItem>[].obs;
   final isLoading = false.obs;
 
+  final errorMessage = RxnString();
+
   final socketService = SocketService();
+
+  // Date Range
+  final startDate = '2024-09-1'.obs;
+  final endDate = '3000-01-29'.obs;
+  final tesStartDate = DateTime.now().obs;
+  final tesEndDate = DateTime.now().obs;
+  final now = DateTime.now().obs;
+  final DateFormat formatter = DateFormat('yyyy-MM-dd');
+
+  //Pagination
+  final currentPage = 1.obs;
+  final itemsPerPage = 5.obs;
+  int get totalPages => (pendingTransactions.length ~/ itemsPerPage.value) + 1;
+  bool get hasNextPage => currentPage.value < totalPages;
+  bool get hasPrevPage => currentPage.value > 1;
 
   @override
   void onInit() {
     super.onInit();
+    fetchPendingTransaction();
     socketService.socket!.on("transaction:update", (data) {
       print("🎯 Transaction update : $data");
       Future.microtask(() {
@@ -42,6 +68,7 @@ class TransactionController extends GetxController {
       print("🎯 Transaction find: $data");
       // fetchTransactionById(data.toString());
     });
+    print({totalPages, hasNextPage, hasPrevPage, pendingTransactions.length});
   }
 
   void addToCart(TransactionItem item) {
@@ -96,8 +123,46 @@ class TransactionController extends GetxController {
     cartItems.removeWhere((e) => e.productId == productId);
   }
 
+  void nextPage() {
+    if (hasNextPage) {
+      currentPage.value++;
+      fetchPendingTransaction();
+    }
+  }
+
+  void prevPage() {
+    if (hasPrevPage) {
+      currentPage.value--;
+      fetchPendingTransaction();
+    }
+  }
+
   int get totalPrice =>
       cartItems.fold(0, (sum, item) => sum + (item.price * item.quantity));
+
+  Future<void> resubmitTransaction(String resubmitId) async {
+    isLoading.value = true;
+    try {
+      final response = await getTransactionById(resubmitId);
+      print("Resubmit Transaction Data: ${response.payment?.redirectUrl}");
+      final redirectUrl = response.payment?.redirectUrl;
+      final id = response.payment?.transactionId;
+      transactionId.value = id.toString();
+      print(transactionId.value);
+      if (redirectUrl != null) {
+        cartItems.clear();
+        Get.to(() => PaymentWebView(paymentUrl: redirectUrl));
+      } else {
+        print("No redirect URL found in response");
+      }
+    } catch (e) {
+      print("Error creating transaction: ${e.toString()}");
+      print("Error submitTransaction: $e");
+      // Get.snackbar("Error", "Gagal membuat transaksi");
+    } finally {
+      isLoading.value = false;
+    }
+  }
 
   Future<void> submitTransaction() async {
     isLoading.value = true;
@@ -109,13 +174,8 @@ class TransactionController extends GetxController {
       );
 
       final response = await createTransaction(transaction);
-      // print(response);
-      print("FUCKING URL: ${response.payment?.redirectUrl}");
-
-      print("Transaction created with ID: ${response.id}");
       final redirectUrl = response.payment?.redirectUrl;
       final id = response.payment?.transactionId;
-      print("Transaction ID: $id");
       transactionId.value = id.toString();
       print(transactionId.value);
       if (redirectUrl != null) {
@@ -139,11 +199,15 @@ class TransactionController extends GetxController {
     isLoading.value = true;
     try {
       final result = await getTransactionById(id);
-      print("Fetched transaction data: ${result.items.map((item) => item.price).toList()}");
+      print(
+        "Fetched transaction data: ${result.items.map((item) => item.price).toList()}",
+      );
       transaction.value = result;
       print("Transaction ID: ${transaction.value}");
       transaction.value?.items.forEach((item) {
-        print("Item: ${item.productName}, Price: ${item.price}, Quantity: ${item.quantity}");
+        print(
+          "Item: ${item.productName}, Price: ${item.price}, Quantity: ${item.quantity}",
+        );
       });
       print(transaction.value?.cashierName);
     } catch (e) {
@@ -153,7 +217,30 @@ class TransactionController extends GetxController {
     }
   }
 
-  
+  Future<void> fetchPendingTransaction() async {
+    isLoading.value = true;
+    print("Fetching pending transactions...");
+    try {
+      final result = await getPendingTransaction(
+        formatter.format(tesStartDate.value) == formatter.format(now.value)
+            ? startDate.value
+            : formatter.format(tesStartDate.value),
+        formatter.format(tesEndDate.value) == formatter.format(now.value)
+            ? formatter.format(now.value)
+            : formatter.format(tesEndDate.value),
+        itemsPerPage.value,
+        (currentPage.value - 1) * itemsPerPage.value,
+      );
+      print("Fetched ${result.length} pending transactions");
+
+      pendingTransactions.assignAll(result);
+    } on ApiFailure catch (e) {
+      errorMessage.value = e.message;
+      isLoading.value = false;
+    } finally {
+      isLoading.value = false;
+    }
+  }
 
   @override
   void onClose() {

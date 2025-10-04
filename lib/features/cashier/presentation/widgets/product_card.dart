@@ -52,24 +52,30 @@ class ProductCard extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    name,
-                    style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                      // fontWeight: FontWeight.bold,
-                      color: AppColors.textColorSecondary,
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      name,
+                      style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                        // fontWeight: FontWeight.bold,
+                        color: AppColors.textColorSecondary,
+                
+                      ),
+                      overflow: TextOverflow.fade,
+                      maxLines: 1,
+                      softWrap: false,
                     ),
-                  ),
-                  Text(
-                    price,
-                    style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                      // fontWeight: FontWeight.bold,
-                      color: AppColors.textColorPrimary,
+                    Text(
+                      price,
+                      style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                        // fontWeight: FontWeight.bold,
+                        color: AppColors.textColorPrimary,
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
               GestureDetector(
                 onTap: onAdd,

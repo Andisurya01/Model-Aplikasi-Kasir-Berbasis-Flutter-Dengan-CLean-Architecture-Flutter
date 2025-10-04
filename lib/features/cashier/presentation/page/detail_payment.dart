@@ -30,18 +30,15 @@ class _DetailPaymentState extends State<DetailPayment> {
   Widget build(BuildContext context) {
     return Scaffold(
       body: Obx(() {
-        // 🔥 Kondisi loading
         if (widget.transactionController.isLoading.value) {
           return const Center(child: CircularProgressIndicator());
         }
 
-        // 🔥 Kondisi data null
         final trx = widget.transactionController.transaction.value;
         if (trx == null) {
           return const Center(child: Text("Tidak ada data transaksi"));
         }
 
-        // 🔥 Tampilan data
         return RefreshIndicator(
           onRefresh: () async {
             await widget.transactionController.fetchTransactionById(widget.id);

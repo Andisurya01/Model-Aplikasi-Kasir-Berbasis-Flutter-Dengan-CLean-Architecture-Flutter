@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:project_skripsi/core/constant/constant.dart';
-import 'package:project_skripsi/core/utils/validator/validator_input.dart';
 import 'package:project_skripsi/features/inventory/presentation/controllers/inventory_controller.dart';
 
 typedef Validator = String? Function(String? value);

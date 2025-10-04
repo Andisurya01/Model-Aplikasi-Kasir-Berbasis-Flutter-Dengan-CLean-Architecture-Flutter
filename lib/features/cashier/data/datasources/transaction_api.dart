@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
+import 'package:project_skripsi/core/utils/api_failure.dart';
 import 'package:project_skripsi/features/auth/presentation/controllers/auth_controller.dart';
 import 'package:project_skripsi/features/cashier/domain/entities/payment.dart';
 import '../models/transaction_model.dart';
@@ -53,7 +54,7 @@ class TransactionApi {
     // 🔥 baru
     print("Fetching transaction by ID di api: $id");
     final response = await dio.get("/transactions/$id");
-    
+
     print("DEBUG: Transaction API response: ${response.data["id"]}");
     print("DEBUG: Transaction API response: ${response.data}");
     print("DEBUG: Transaction API response: ${response.statusCode}");
@@ -67,5 +68,52 @@ class TransactionApi {
     print("RESULT PAYMENT TYPE: ${result.payment.runtimeType}");
 
     return result;
+  }
+
+  Future<List<dynamic>> getPendingTransaction(
+    String? startDate,
+    String? endDate,
+    int limit,
+    int skip,
+  ) async {
+    try {
+      final response = await dio.get(
+        "/transactions/status/pending",
+        queryParameters: {
+          if (startDate != null) 'startDate': startDate,
+          if (endDate != null) 'endDate': endDate,
+          "limit": limit,
+          "skip": skip,
+        },
+        options: Options(
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization':
+                'Bearer ${authController.storage.getToken() ?? ''}',
+          },
+        ),
+      );
+      if (response.statusCode == 200) {
+        return response.data['data'];
+      } else {
+        throw ApiFailure('Failed to load pending transactions');
+      }
+    } on DioException catch (e) {
+      print("DEBUG: Pending Transaction API error: ${e.message}");
+      String message = 'Terjadi kesalahan. Coba lagi.';
+      final status = e.response?.statusCode;
+
+      final data = e.response?.data;
+      if (data is Map && data['message'] != null) {
+        message = data['message'].toString();
+      } else if (e.message != null) {
+        message = e.message!;
+      }
+
+      throw ApiFailure(message, statusCode: status);
+    } catch (_) {
+      print("DEBUG: Pending Transaction API error: Gagal terhubung ke server");
+      throw ApiFailure('Gagal terhubung ke server');
+    }
   }
 }

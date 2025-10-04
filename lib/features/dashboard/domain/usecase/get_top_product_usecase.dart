@@ -19,6 +19,6 @@ class GetTopProductUsecase {
       orderBy: orderBy,
     );
     products.sort((a, b) => b.quantity.compareTo(a.quantity));
-    return products.take(5).toList();
+    return products.take(take).toList();
   }
 }

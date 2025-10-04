@@ -8,7 +8,7 @@ class CashierProductController extends GetxController {
   CashierProductController(this.getProducts, this.fetchCategories, this.getProductsByCategoryAndSearch);
 
   final GetProducts getProducts;
-  final GetCategories fetchCategories;
+  final GetCategoriesCashier fetchCategories;
   final CashierGetProductsByCategoryAndSearch getProductsByCategoryAndSearch;
 
   final products = <Product>[].obs;

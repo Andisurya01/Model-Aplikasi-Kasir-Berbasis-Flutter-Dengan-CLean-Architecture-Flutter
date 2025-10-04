@@ -26,22 +26,22 @@ class ProductCard extends StatelessWidget {
     return Stack(
       clipBehavior: Clip.none,
       children: [
-        if (isActive == false)
-          Container(
-            height: 80.0,
-            decoration: BoxDecoration(
-              color: Colors.black54,
-              borderRadius: BorderRadius.circular(12),
-            ),
-            child: const Center(
-              child: Text("Tidak Aktif", style: TextStyle(color: Colors.black)),
-            ),
-          ),
+        // if (isActive == false)
+        //   Container(
+        //     height: 80.0,
+        //     decoration: BoxDecoration(
+        //       color: Colors.black54,
+        //       borderRadius: BorderRadius.circular(12),
+        //     ),
+        //     child: const Center(
+        //       child: Text("Tidak Aktif", style: TextStyle(color: Colors.black)),
+        //     ),
+        //   ),
         Container(
           height: 80.0,
           padding: const EdgeInsets.all(8),
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: isActive ? AppColors.backgroundWhite : AppColors.backgroundGrey,
             borderRadius: BorderRadius.circular(12),
           ),
           child: Row(
@@ -101,13 +101,22 @@ class ProductCard extends StatelessWidget {
                       // MainAxisAlignment.spaceBetween,
                       crossAxisAlignment: CrossAxisAlignment.end,
                       children: [
-                        stock > 0
-                            ? Text(
-                              "Stock $stock",
-                              style: Theme.of(context).textTheme.titleLarge
-                                  ?.copyWith(color: AppColors.textColorPrimary),
-                            )
-                            : const SizedBox.shrink(),
+                        Row(
+                          children: [
+                            // Text(
+                            //   isActive ? "Aktif" : "Tidak Aktif",
+                            //   style: Theme.of(context).textTheme.titleLarge
+                            //       ?.copyWith(color: AppColors.backgroundDark),
+                            // ),
+                            stock > 0
+                                ? Text(
+                                  "Stock $stock",
+                                  style: Theme.of(context).textTheme.titleLarge
+                                      ?.copyWith(color: AppColors.textColorPrimary),
+                                )
+                                : const SizedBox.shrink(),
+                          ],
+                        ),
                         GestureDetector(
                           onTap: onDetail,
                           child: Container(

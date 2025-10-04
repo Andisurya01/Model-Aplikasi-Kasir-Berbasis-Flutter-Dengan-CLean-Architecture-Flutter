@@ -24,7 +24,7 @@ class AppTheme {
 
       floatingActionButtonTheme: FloatingActionButtonThemeData(
         backgroundColor: AppColors.bluePrimary,
-        foregroundColor: AppColors.textColorPrimary,
+        foregroundColor: AppColors.backgroundWhite,
         elevation: 0,
         focusElevation: 0,
         highlightElevation: 0,

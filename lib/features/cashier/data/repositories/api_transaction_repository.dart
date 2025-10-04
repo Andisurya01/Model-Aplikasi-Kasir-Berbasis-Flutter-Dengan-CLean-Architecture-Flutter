@@ -25,4 +25,24 @@ class ApiTransactionRepository implements TransactionRepository {
     return api.getTransactionById(id);
   }
 
+  @override
+  Future<List<Transaction>> getPendingTransaction(
+    String? startDate,
+    String? endDate,
+    int limit,
+    int skip,
+  ) async {
+    final response = await api.getPendingTransaction(
+      startDate,
+      endDate,
+      limit,
+      skip,
+    );
+
+    // Parse menggunakan helper static
+    return response
+        .map((json) => TransactionModel.fromJson(json as Map<String, dynamic>))
+        .toList();
+    // return TransactionModel.fromPaginatedJson(response);
+  }
 }

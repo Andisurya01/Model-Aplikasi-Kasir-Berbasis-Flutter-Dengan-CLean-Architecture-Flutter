@@ -9,6 +9,7 @@ import 'package:project_skripsi/features/cashier/presentation/widgets/cart.dart'
 import 'package:project_skripsi/core/widgets/category_list.dart';
 import 'package:project_skripsi/features/cashier/presentation/widgets/product_card.dart';
 import 'package:project_skripsi/core/widgets/search_input.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 
 class ProductGridPage extends StatelessWidget {
   const ProductGridPage({super.key});
@@ -33,6 +34,14 @@ class ProductGridPage extends StatelessWidget {
             );
           },
         ),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.history_rounded),
+            onPressed: () {
+              Get.toNamed('/history_transaction');
+            },
+          ),
+        ],
       ),
       body: LayoutBuilder(
         builder: (context, constraints) {
@@ -85,22 +94,73 @@ class ProductGridPage extends StatelessWidget {
                     ],
                   ),
                 ),
-                CategoryList(
-                  categories: controller.categories,
-                  selectedCategory: controller.selectedCategory,
-                  onCategorySelected: (categoryId) {
-                    controller.selectedCategory.value = categoryId;
-                    controller.fetchByCategoryAndSearch();
-                  },
-                ),
-                // CategoryList(controller: controller,),
+                // Obx(
+                //   () => CategoryList(
+                //     categories: controller.categories,
+                //     selectedCategory: controller.selectedCategory,
+                //     onCategorySelected: (categoryId) {
+                //       controller.selectedCategory.value = categoryId;
+                //       controller.fetchByCategoryAndSearch();
+                //     },
+                //     isLoading: controller.isLoading,
+                //   ),
+                // ),
                 Obx(() {
                   if (controller.isLoading.value) {
-                    print("Loading products...");
-                    return Center(child: CircularProgressIndicator());
+                    return Expanded(
+                      child: Skeletonizer(
+                        enabled: true,
+                        child: GridView.builder(
+                          shrinkWrap: true,
+                          physics: NeverScrollableScrollPhysics(),
+                          gridDelegate:
+                              SliverGridDelegateWithFixedCrossAxisCount(
+                            crossAxisCount: crossAxisCount,
+                            crossAxisSpacing: 12,
+                            mainAxisSpacing: 12,
+                            childAspectRatio: 0.793,
+                          ),
+                          itemCount: 6, // Jumlah placeholder yang ingin ditampilkan
+                          itemBuilder: (context, index) {
+                            return Container(
+                              decoration: BoxDecoration(
+                                color: Colors.white,
+                                borderRadius: BorderRadius.circular(12),
+                              ),
+                              child: Card(
+                                color: AppColors.backgroundLight,
+                                shadowColor: AppColors.backgroundGrey,
+                                child: Column(
+                                  children: [
+                                    Expanded(
+                                      child: Container(
+                                        width: double.infinity,
+                                        decoration: BoxDecoration(
+                                          borderRadius: BorderRadius.circular(12),
+                                        ),
+                                        padding: const EdgeInsets.all(8.0),
+                                        clipBehavior: Clip.antiAlias,
+                                        child: Image.asset(
+                                          'assets/images/tes.png',
+                                          height: double.infinity,
+                                          fit: BoxFit.cover,
+                                        ),
+                                      ),
+                                    ),
+                                    ListTile(
+                                      title: Text('Item number'),
+                                      subtitle: const Text('Subtitle here'),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            );
+                          },
+                        ),
+                      ),
+                    );
                   }
                   if (controller.products.isEmpty) {
-                    print("No products found");
                     return Expanded(
                       child: Center(
                         child: Text(
@@ -110,6 +170,7 @@ class ProductGridPage extends StatelessWidget {
                       ),
                     );
                   }
+                  
                   return Expanded(
                     child: GridView.builder(
                       gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(

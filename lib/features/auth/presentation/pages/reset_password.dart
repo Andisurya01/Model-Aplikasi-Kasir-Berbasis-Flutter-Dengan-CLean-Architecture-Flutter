@@ -3,7 +3,6 @@ import 'package:get/get.dart';
 import 'package:project_skripsi/core/constant/colors.dart';
 import 'package:project_skripsi/core/widgets/password_field.dart';
 import 'package:project_skripsi/features/auth/presentation/controllers/auth_controller.dart';
-import 'package:project_skripsi/features/auth/presentation/widgets/custom_modal.dart';
 
 class ResetPasswordPage extends StatelessWidget {
   ResetPasswordPage({super.key});

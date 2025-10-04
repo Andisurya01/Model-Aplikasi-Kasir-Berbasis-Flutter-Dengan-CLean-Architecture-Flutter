@@ -5,8 +5,8 @@ abstract class ProductRepositoryDashboard {
   Future<List<Product>> getTopProducts({
     required String startDate,
     required String endDate,
-    int take = 10,
-    String orderBy = "desc",
+    int take,
+    String orderBy,
   });
   Future<DashboardRevenue> getRevenueToday();
 }

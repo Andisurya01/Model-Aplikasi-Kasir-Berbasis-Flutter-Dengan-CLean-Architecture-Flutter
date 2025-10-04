@@ -17,6 +17,15 @@ class ProductModel extends Product {
     );
   }
 
+  factory ProductModel.fromJsonTopProduct(Map<String, dynamic> json) {
+    return ProductModel(
+      id: json['product_id'],
+      name: json['product_name'],
+      quantity: json['total_qty_sold'],
+      total: json['total_revenue'],
+    );
+  }
+
   Map<String, dynamic> toJson() {
     return {'id': id, 'name': name, 'quantity': quantity};
   }

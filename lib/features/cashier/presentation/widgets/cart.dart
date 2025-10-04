@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:project_skripsi/core/constant/colors.dart';
 import 'package:project_skripsi/features/cashier/presentation/controllers/transaction_controller.dart';
+import 'package:project_skripsi/features/cashier/presentation/widgets/option_payment.dart';
 import 'package:project_skripsi/features/cashier/presentation/widgets/product_cart_card.dart';
 
 class ButtonCart extends StatelessWidget {
@@ -61,16 +62,20 @@ class ButtonCart extends StatelessWidget {
                         // Total
                         Container(
                           width: double.minPositive,
-                          padding: EdgeInsets.symmetric(vertical: 4, horizontal: 8),
+                          padding: EdgeInsets.symmetric(
+                            vertical: 4,
+                            horizontal: 8,
+                          ),
                           decoration: BoxDecoration(
                             color: AppColors.backgroundWhite,
                             borderRadius: BorderRadius.circular(8),
-                            
                           ),
                           child: Text(
                             "Total Rp.${cartController.cartItems.fold(0, (sum, item) => sum + (item.price * item.quantity))}",
                             textAlign: TextAlign.right,
-                            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                            style: Theme.of(
+                              context,
+                            ).textTheme.bodyMedium?.copyWith(
                               color: AppColors.textColorPrimary,
                               fontWeight: FontWeight.bold,
                             ),
@@ -97,9 +102,26 @@ class ButtonCart extends StatelessWidget {
                                 height: 50,
                                 child: ElevatedButton(
                                   onPressed: () {
-                                    transactionController.cartItems.isNotEmpty
-                                        ? cartController.submitTransaction()
-                                        : null;
+                                    if (transactionController
+                                        .cartItems
+                                        .isNotEmpty) {
+                                      showDialog(
+                                        context: context,
+                                        builder: (_) {
+                                          return Center(
+                                            child: OptionPayment(
+                                              onCash: () {
+                                                print(
+                                                    "Cash payment selected");
+                                              },
+                                              onNonCash: () {
+                                                cartController.submitTransaction();
+                                              },
+                                            ),
+                                          );
+                                        },
+                                      );
+                                    }
                                   },
                                   style: ElevatedButton.styleFrom(
                                     backgroundColor:

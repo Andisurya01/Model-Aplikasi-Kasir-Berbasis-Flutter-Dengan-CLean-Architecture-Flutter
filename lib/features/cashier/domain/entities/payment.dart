@@ -9,6 +9,7 @@ class Payment {
   final int? change;
   final int? amountPaid;
   final String? updatedAt;
+  final String? createdAt;
 
   Payment({
     this.redirectUrl,
@@ -21,6 +22,7 @@ class Payment {
     this.change,
     this.amountPaid,
     this.updatedAt,
+    this.createdAt,
   });
 
   factory Payment.fromJson(Map<String, dynamic> json) {
@@ -33,8 +35,9 @@ class Payment {
       transactionTime: json['transactionTime'],
       issuer: json['rawResponse']?['payment_type'],
       change: json['change'],
-      amountPaid: json['amountPaid'],
+      amountPaid: json['grossAmount'],
       updatedAt: json['updatedAt'],
+      createdAt: json['createdAt'],
     );
   }
 

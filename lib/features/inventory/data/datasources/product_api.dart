@@ -112,7 +112,6 @@ class ProductApiInventory {
       print("DEBUG: Dio error $e");
       // Ambil pesan dari body API kalau ada
       String message = 'Terjadi kesalahan. Coba lagi.';
-      final status = e.response?.statusCode;
       print("DEBUG: Dio error $e");
 
       final data = e.response?.data;

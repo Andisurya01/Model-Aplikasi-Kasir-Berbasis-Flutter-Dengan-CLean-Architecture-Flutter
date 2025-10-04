@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:project_skripsi/core/constant/colors.dart';
 import 'package:project_skripsi/features/dashboard/presentation/controllers/dashboard_controller.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 
 class CustomCarousel extends StatefulWidget {
   const CustomCarousel({super.key});
@@ -55,15 +56,59 @@ class _CustomCarouselState extends State<CustomCarousel> {
       final products =
           widget.controller.topProducts; // <- ambil dari controller
       if (widget.controller.isLoading.value) {
-        return const Center(child: CircularProgressIndicator());
+        return SizedBox(
+        height: 150,
+        child: Skeletonizer(
+          enabled: true,
+          child: ListView.builder(
+            itemCount: 7,
+            scrollDirection: Axis.horizontal,
+            itemBuilder: (context, index) {
+              return Container(
+                width: MediaQuery.of(context).size.width * 0.8,
+                height:   150,
+                child: Card(
+                  color: AppColors.backgroundLight,
+                  shadowColor: AppColors.backgroundGrey,
+                  child: Row(
+                    children: [
+                      Container(
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                        padding: const EdgeInsets.all(8.0),
+                        clipBehavior: Clip.antiAlias,
+                        child: Image.asset(
+                          'assets/images/tes.png',
+                          height: double.infinity,
+                          fit: BoxFit.cover,
+                        ),
+                      ),
+                      Expanded(
+                        child: ListTile(
+                          title: Text('Item number'),
+                          subtitle: const Text('Subtitle here'),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              );
+            },
+          ),
+        ),
+      );
       }
 
       if (products.isEmpty) {
         return Text(
           "No top products available",
-          style: Theme.of(context).textTheme.bodyMedium,
+          style: Theme.of(
+            context,
+          ).textTheme.bodyMedium?.copyWith(color: AppColors.textColorPrimary),
         );
       }
+      
 
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -115,7 +160,6 @@ class _CustomCarouselState extends State<CustomCarousel> {
                           ),
                         ),
                         Expanded(
-                          
                           child: Column(
                             mainAxisAlignment: MainAxisAlignment.center,
                             crossAxisAlignment: CrossAxisAlignment.start,

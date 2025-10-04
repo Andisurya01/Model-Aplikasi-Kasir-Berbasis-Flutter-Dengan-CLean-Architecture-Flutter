@@ -1,26 +1,18 @@
-class PaymentModel {
-  final String? redirectUrl;
-  final String? paymentType;
-  final String? midtransOrderId;
-  final String? transactionStatus;
-  final String? transactionTime;
-  final String? issuer;
-  final String? transactionId;
-  final int? change;
-  final int? amountPaid;
-  final String? updatedAt;
+import 'package:project_skripsi/features/cashier/domain/entities/payment.dart';
 
+class PaymentModel extends Payment {
   PaymentModel({
-    this.redirectUrl,
-    this.paymentType,
-    this.midtransOrderId,
-    this.transactionStatus,
-    this.transactionTime,
-    this.issuer,
-    this.transactionId,
-    this.change,
-    this.amountPaid,
-    this.updatedAt,
+    super.redirectUrl,
+    super.paymentType,
+    super.midtransOrderId,
+    super.transactionStatus,
+    super.transactionTime,
+    super.issuer,
+    super.transactionId,
+    super.change,
+    super.amountPaid,
+    super.updatedAt,
+    super.createdAt,
   });
 
   factory PaymentModel.fromJson(Map<String, dynamic> json) {
@@ -35,6 +27,7 @@ class PaymentModel {
       change: json['change'],
       amountPaid: json['amountPaid'],
       updatedAt: json['updatedAt'],
+      createdAt: json['createdAt'],
     );
   }
 
@@ -49,6 +42,7 @@ class PaymentModel {
     int? change,
     int? amountPaid,
     String? updatedAt,
+    String? createdAt,
   }) {
     return PaymentModel(
       redirectUrl: redirectUrl ?? this.redirectUrl,
@@ -61,6 +55,7 @@ class PaymentModel {
       change: change ?? this.change,
       amountPaid: amountPaid ?? this.amountPaid,
       updatedAt: updatedAt ?? this.updatedAt,
+      createdAt: createdAt ?? this.createdAt,
     );
   }
 }

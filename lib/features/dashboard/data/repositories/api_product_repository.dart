@@ -22,7 +22,7 @@ class ApiProductRepositoryDashboard implements ProductRepositoryDashboard {
       take: take,
       orderBy: orderBy,
     );
-    return response.map((json) => ProductModel.fromJson(json)).toList();
+    return response.map((json) => ProductModel.fromJsonTopProduct(json as Map<String, dynamic>)).toList();
   }
 
   @override

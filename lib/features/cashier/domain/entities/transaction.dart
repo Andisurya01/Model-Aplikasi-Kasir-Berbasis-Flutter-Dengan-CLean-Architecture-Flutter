@@ -9,14 +9,15 @@ class Transaction {
   final List<TransactionItem> items;
   final Payment? payment;
   final String? cashierName;
-
+  final int? totalData;
   Transaction({
     this.id,
     this.paymentType,
     this.discount,
     required this.items,
     this.payment,
-    this.cashierName
+    this.cashierName,
+    this.totalData,
   });
 }
 

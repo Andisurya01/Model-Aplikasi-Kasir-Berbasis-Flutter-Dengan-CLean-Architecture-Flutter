@@ -2,8 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:project_skripsi/app/bindings/auth_binding.dart';
 import 'package:project_skripsi/app/bindings/cashier_binding.dart';
+import 'package:project_skripsi/app/bindings/category_binding.dart';
 import 'package:project_skripsi/app/bindings/dashboard_binding.dart';
 import 'package:project_skripsi/app/bindings/inventory_binding.dart';
+import 'package:project_skripsi/app/bindings/report_binding.dart';
 import 'package:project_skripsi/core/pages/splash_screen.dart';
 import 'package:project_skripsi/core/services/local_storage_service.dart';
 import 'package:project_skripsi/core/services/socket_services.dart';
@@ -11,15 +13,20 @@ import 'package:project_skripsi/core/theme/theme.dart';
 import 'package:project_skripsi/features/auth/presentation/pages/email_verification.dart';
 import 'package:project_skripsi/features/auth/presentation/pages/login.dart';
 import 'package:project_skripsi/features/auth/presentation/pages/otp.dart';
-import 'package:project_skripsi/features/auth/presentation/pages/reset_password.dart';
 import 'package:project_skripsi/features/cashier/presentation/page/ProductGrid.dart';
 import 'package:project_skripsi/features/cashier/presentation/page/detail_payment.dart';
+import 'package:project_skripsi/features/cashier/presentation/page/history_transaction.dart';
+import 'package:project_skripsi/features/category/presentation/pages/category.dart';
 import 'package:project_skripsi/features/inventory/presentation/pages/create_product.dart';
 import 'package:project_skripsi/features/inventory/presentation/pages/detail_product.dart';
 import 'package:project_skripsi/features/inventory/presentation/pages/edit_product.dart';
 import 'package:project_skripsi/features/inventory/presentation/pages/inventory.dart';
 import 'package:project_skripsi/features/dashboard/presentation/pages/home.dart';
+import 'package:project_skripsi/features/report/presentation/pages/date_range_dropdown.dart';
+import 'package:project_skripsi/features/report/presentation/pages/product/product.dart';
+import 'package:project_skripsi/features/report/presentation/pages/revenue/revenue.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:intl/date_symbol_data_local.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -27,6 +34,9 @@ void main() async {
   socketService.connect();
   Get.put(socketService, permanent: true);
   final prefs = await SharedPreferences.getInstance();
+  await initializeDateFormatting('id_ID', null);
+
+
   Get.put(LocalStorageService(prefs), permanent: true);
   runApp(MainApp());
 }
@@ -74,6 +84,11 @@ class MainApp extends StatelessWidget {
           bindings: [CashierBinding(), AuthBinding()],
         ),
         GetPage(
+          name: '/history_transaction',
+          page: () => HistoryTransactionPage(),
+          bindings: [CashierBinding(), AuthBinding()],
+        ),
+        GetPage(
           name: '/detail_payment',
           page: () => DetailPayment(),
           binding: CashierBinding(),
@@ -90,9 +105,20 @@ class MainApp extends StatelessWidget {
         ),
         GetPage(name: '/otp', page: () => OtpPage(), binding: AuthBinding()),
         GetPage(
-          name: '/reset_password',
-          page: () => ResetPasswordPage(),
-          binding: AuthBinding(),
+          name: '/report/revenue',
+          page: () => RevenueReport(),
+          bindings: [ReportBinding()],
+        ),
+        GetPage(
+          name: '/report/product',
+          page: () => ProductReport(),
+          binding: ReportBinding(),
+        ),
+        GetPage(name: '/date_range', page: () => const DateRangeDropdown()),
+        GetPage(
+          name: '/category',
+          page: () => const CategoryPage(),
+          binding: CategoryBinding(),
         ),
       ],
       // Gunakan Obx untuk menampilkan halaman sesuai login

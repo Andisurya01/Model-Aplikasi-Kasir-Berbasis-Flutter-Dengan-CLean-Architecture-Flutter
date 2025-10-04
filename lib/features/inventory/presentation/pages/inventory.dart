@@ -5,6 +5,7 @@ import 'package:project_skripsi/core/constant/crucial.dart';
 import 'package:project_skripsi/core/widgets/category_list.dart';
 import 'package:project_skripsi/core/widgets/search_input.dart';
 import 'package:project_skripsi/features/inventory/presentation/widgets/product_card.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 import '../controllers/inventory_controller.dart';
 
 class Inventory extends StatelessWidget {
@@ -58,11 +59,91 @@ class Inventory extends StatelessWidget {
                 controller.selectedCategory.value = categoryId;
                 controller.fetchByCategoryAndSearch();
               },
+              isLoading: controller.isLoading,
             ),
             Obx(() {
               if (controller.isLoading.value) {
-                print("Loading products...");
-                return Center(child: CircularProgressIndicator());
+                return Expanded(
+                  child: ListView.separated(
+                    itemBuilder: (context, index) {
+                      return SizedBox(
+                        height: 80,
+                        child: Skeletonizer(
+                          enableSwitchAnimation: true,
+                          child: Container(
+                            padding: const EdgeInsets.all(8),
+                            decoration: BoxDecoration(
+                              color: AppColors.backgroundWhite,
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                            child: Row(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              spacing: 8,
+                              children: [
+                                Container(
+                                  height: 64,
+                                  width: 64,
+                                  padding: const EdgeInsets.all(4),
+                                  decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(8),
+                                    color: AppColors.backgroundGrey,
+                                  ),
+                                ),
+                                Expanded(
+                                  child: Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
+
+                                    children: [
+                                      Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.spaceBetween,
+                                        children: [
+                                          Text(
+                                            "name",
+                                            style: Theme.of(
+                                              context,
+                                            ).textTheme.titleMedium?.copyWith(
+                                              color: AppColors.textColorPrimary,
+                                            ),
+                                          ),
+                                          Text(
+                                            "Rpprice",
+                                            style: Theme.of(
+                                              context,
+                                            ).textTheme.bodyLarge?.copyWith(
+                                              color: AppColors.textColorPrimary,
+                                            ),
+                                          ),
+                                          Text(
+                                            "category",
+                                            style: Theme.of(
+                                              context,
+                                            ).textTheme.titleSmall?.copyWith(
+                                              color:
+                                                  AppColors.textColorSecondary,
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      );
+                    },
+
+                    separatorBuilder: (context, index) {
+                      return const SizedBox(height: 8);
+                    },
+                    itemCount: 5,
+                  ),
+                );
               }
               if (controller.products.isEmpty) {
                 print("No products found");
@@ -75,6 +156,7 @@ class Inventory extends StatelessWidget {
                   ),
                 );
               }
+
               return Expanded(
                 child: ListView.separated(
                   separatorBuilder:

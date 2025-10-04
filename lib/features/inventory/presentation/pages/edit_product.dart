@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:project_skripsi/core/utils/validator/validator_input.dart';
 import 'package:project_skripsi/core/widgets/dropdown_field.dart';
 import 'package:project_skripsi/core/widgets/number_field.dart';
 import 'package:project_skripsi/core/widgets/text_field.dart';

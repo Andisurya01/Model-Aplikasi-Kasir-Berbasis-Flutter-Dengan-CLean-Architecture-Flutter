@@ -1,9 +1,9 @@
 import 'package:project_skripsi/features/cashier/domain/entities/category.dart';
 
-class CategoryModel extends Category {
-  CategoryModel({required super.id, required super.name});
+class CategoryModelCashier extends Category {
+  CategoryModelCashier({required super.id, required super.name});
 
-  factory CategoryModel.fromJson(Map<String, dynamic> json) {
-    return CategoryModel(id: json['id'], name: json['name']);
+  factory CategoryModelCashier.fromJson(Map<String, dynamic> json) {
+    return CategoryModelCashier(id: json['id'], name: json['name']);
   }
 }
