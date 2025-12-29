@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:project_skripsi/core/constant/colors.dart';
-import 'package:project_skripsi/features/category/presentation/controllers/category_controller.dart';
-import 'package:project_skripsi/features/category/presentation/widgets/card_category.dart';
-import 'package:project_skripsi/features/category/presentation/widgets/modal_add_category.dart';
-import 'package:project_skripsi/features/category/presentation/widgets/modal_edit_category.dart';
+import '../controllers/category_controller.dart';
+import '../widgets/card_category.dart';
+import '../widgets/modal_add_category.dart';
+import '../widgets/modal_edit_category.dart';
 
 class CategoryPage extends StatelessWidget {
   const CategoryPage({super.key});

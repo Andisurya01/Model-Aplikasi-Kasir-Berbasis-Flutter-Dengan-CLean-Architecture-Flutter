@@ -1,7 +1,5 @@
 import 'dart:io';
-
-import 'package:project_skripsi/features/inventory/data/models/product.dart';
-
+import '../models/product.dart';
 import '../../domain/entities/product.dart';
 import '../../domain/repositories/product_repository.dart';
 import '../datasources/product_api.dart';
@@ -10,23 +8,15 @@ class ApiProductRepositoryInventory implements ProductRepositoryInventory {
   ApiProductRepositoryInventory(this.api);
   final ProductApiInventory api;
 
-  InventoryProduct _map(Map<String, dynamic> j) => InventoryProduct(
-    id: j['id'] as String,
-    name: j['name'] as String,
-    description: j['description'] as String,
-    categoryId: j['categoryId'] as String,
-    imageUrl: j['image'] as String?,
-    price: (j['price'] as num).toInt(),
-    stock: (j['stock'] as num).toInt(),
-    isActive: j['isActive'] as bool,
-    createdAt: j['createdAt'] != null ? DateTime.parse(j['createdAt']) : null,
-    updatedAt: j['updatedAt'] != null ? DateTime.parse(j['updatedAt']) : null,
-  );
-
   @override
   Future<List<InventoryProduct>> getProducts() async {
     final list = await api.getProducts();
-    return list.map((e) => _map(e as Map<String, dynamic>)).toList();
+    return list
+        .map(
+          (json) =>
+              InventoryProductModel.fromJson(json as Map<String, dynamic>),
+        )
+        .toList();
   }
 
   @override
@@ -38,14 +28,22 @@ class ApiProductRepositoryInventory implements ProductRepositoryInventory {
     int? stock,
     File? imageFile,
   }) async {
-    final data = await api.createProduct({
-      'name': name,
-      'description': description,
-      'categoryId': categoryId,
-      'price': price,
-      'stock': stock,
-    }, imageFile: imageFile);
-    return _map(data);
+    final model = InventoryProductModel(
+      id: '',
+      name: name,
+      description: description,
+      categoryId: categoryId,
+      price: price,
+      stock: stock,
+      isActive: false,
+      imageFile: imageFile,
+    );
+    print(
+      'repo ${{name, description, categoryId, price, stock, imageFile}}',
+    );
+
+    final data = await api.createProduct(model);
+    return InventoryProduct(id: data.id, statusCode: data.statusCode);
   }
 
   @override
@@ -61,19 +59,18 @@ class ApiProductRepositoryInventory implements ProductRepositoryInventory {
       description: product.description,
       categoryId: product.categoryId,
       price: product.price,
-      stock: product.stock
+      stock: product.stock,
+      imageFile: product.imageFile,
     );
 
     final data = await api.updateProduct(model);
-    return InventoryProduct(
-      id: data.id,
-      statusCode: data.statusCode,
-    );
+    return InventoryProduct(id: data.id, statusCode: data.statusCode);
   }
 
   @override
   Future<InventoryProduct> getProductById(String id) async {
-    return await api.getProductById(id);
+    final response = await api.getProductById(id);
+    return InventoryProductModel.fromJson(response);
   }
 
   @override
@@ -90,8 +87,11 @@ class ApiProductRepositoryInventory implements ProductRepositoryInventory {
       category,
       searchQuery,
     );
-    print("DEBUG: Retrieved ${list.length} products from API");
-    return list.map((m) => m.toEntity()).toList();
-
+    return list
+        .map(
+          (json) =>
+              InventoryProductModel.fromJson(json as Map<String, dynamic>),
+        )
+        .toList();
   }
 }

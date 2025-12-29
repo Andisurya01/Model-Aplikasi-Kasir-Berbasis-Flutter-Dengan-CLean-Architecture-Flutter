@@ -23,7 +23,6 @@ class CategoryList<T extends GetxController> extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        // 🔹 Skeleton loading
         Obx(() {
           if (isLoading?.value ?? true) {
             return SizedBox(

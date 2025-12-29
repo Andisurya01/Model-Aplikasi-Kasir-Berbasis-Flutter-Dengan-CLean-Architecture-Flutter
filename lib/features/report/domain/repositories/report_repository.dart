@@ -1,4 +1,4 @@
-import 'package:project_skripsi/features/report/domain/entities/reports.dart';
+import '../entities/reports.dart';
 
 abstract class ReportRepository {
   Future<ReportEntity> getCashRevenue(String? startDate, String? endDate);

@@ -1,7 +1,7 @@
-import 'package:project_skripsi/features/category/data/datasources/category_api.dart';
-import 'package:project_skripsi/features/category/data/models/category_model.dart';
-import 'package:project_skripsi/features/category/domain/entities/category_entity.dart';
-import 'package:project_skripsi/features/category/domain/repositories/category_repository.dart';
+import '../datasources/category_api.dart';
+import '../models/category_model.dart';
+import '../../domain/entities/category_entity.dart';
+import '../../domain/repositories/category_repository.dart';
 
 class ApiCategoryRepository implements CategoryRepository {
   ApiCategoryRepository(this.api);

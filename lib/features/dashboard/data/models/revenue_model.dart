@@ -1,4 +1,4 @@
-import 'package:project_skripsi/features/dashboard/domain/entities/revenue.dart';
+import '../../domain/entities/revenue.dart';
 
 class DashboardRevenueModel extends DashboardRevenue {
   DashboardRevenueModel({required super.total});

@@ -1,4 +1,4 @@
-import 'package:project_skripsi/features/category/domain/entities/category_entity.dart';
+import '../../domain/entities/category_entity.dart';
 
 class CategoryModel extends CategoryEntity {
   CategoryModel({

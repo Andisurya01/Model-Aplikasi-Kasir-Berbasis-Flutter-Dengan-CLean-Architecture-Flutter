@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:project_skripsi/core/constant/colors.dart';
-import 'package:project_skripsi/features/cashier/presentation/controllers/transaction_controller.dart';
-import 'package:project_skripsi/features/cashier/presentation/widgets/option_payment.dart';
-import 'package:project_skripsi/features/cashier/presentation/widgets/product_cart_card.dart';
+import 'package:project_skripsi/core/utils/formater.dart';
+import '../controllers/transaction_controller.dart';
+import 'option_payment.dart';
+import 'product_cart_card.dart';
 
 class ButtonCart extends StatelessWidget {
   ButtonCart({super.key});
@@ -21,13 +22,14 @@ class ButtonCart extends StatelessWidget {
           ),
           onPressed: () {
             final cartController = Get.find<TransactionController>();
+
             showModalBottomSheet(
               context: context,
               isScrollControlled: true,
               backgroundColor: Colors.transparent,
               builder: (_) {
-                return Obx(
-                  () => Container(
+                return Obx(() {
+                  return Container(
                     margin: const EdgeInsets.only(left: 24),
                     padding: const EdgeInsets.all(16),
                     decoration: BoxDecoration(
@@ -71,7 +73,7 @@ class ButtonCart extends StatelessWidget {
                             borderRadius: BorderRadius.circular(8),
                           ),
                           child: Text(
-                            "Total Rp.${cartController.cartItems.fold(0, (sum, item) => sum + (item.price * item.quantity))}",
+                            "Total ${formatRupiah(cartController.total)}",
                             textAlign: TextAlign.right,
                             style: Theme.of(
                               context,
@@ -111,11 +113,11 @@ class ButtonCart extends StatelessWidget {
                                           return Center(
                                             child: OptionPayment(
                                               onCash: () {
-                                                print(
-                                                    "Cash payment selected");
+                                                Get.toNamed('/payment/cash');
                                               },
                                               onNonCash: () {
-                                                cartController.submitTransaction();
+                                                cartController
+                                                    .submitTransaction();
                                               },
                                             ),
                                           );
@@ -139,8 +141,8 @@ class ButtonCart extends StatelessWidget {
                         const SizedBox(height: 16),
                       ],
                     ),
-                  ),
-                );
+                  );
+                });
               },
             );
           },

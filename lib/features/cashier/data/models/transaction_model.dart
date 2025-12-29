@@ -1,5 +1,5 @@
-import 'package:project_skripsi/features/cashier/domain/entities/payment.dart';
-import 'package:project_skripsi/features/cashier/domain/entities/transaction_item.dart';
+import '../../domain/entities/payment.dart';
+import '../../domain/entities/transaction_item.dart';
 
 import '../../domain/entities/transaction.dart';
 
@@ -10,8 +10,11 @@ class TransactionModel extends Transaction {
     super.discount,
     required super.items,
     super.payment,
+    super.status,
     super.cashierName,
     super.totalData = 0,
+    super.amountPaid,
+    super.total
   });
   
   factory TransactionModel.fromJson(Map<String, dynamic> json) {
@@ -20,6 +23,9 @@ class TransactionModel extends Transaction {
       paymentType: json['payment']?['paymentType'],
       discount: (json['discount'] ?? 0).toDouble(),
       cashierName: json['user']?['name'],
+      status: json['status'],
+      amountPaid: json['amountPaid'],
+      total: json['total'],
       items: (json['items'] as List<dynamic>)
           .map((e) => TransactionItem(
                 productId: e['productId'],
@@ -55,7 +61,6 @@ class TransactionModel extends Transaction {
       payment: json['data']['payment'] != null
           ? Payment.fromJson(json['data']['payment'])
           : null,
-      totalData: json['total'] ?? 0,
     );
   }
 
@@ -63,6 +68,7 @@ class TransactionModel extends Transaction {
     return {
       "paymentType": paymentType,
       "discount": discount,
+      "amountPaid": amountPaid,
       "items": items
           .map((e) => {
                 "productId": e.productId,

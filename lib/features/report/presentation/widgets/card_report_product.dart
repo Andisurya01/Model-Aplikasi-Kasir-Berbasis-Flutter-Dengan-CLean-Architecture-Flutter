@@ -1,16 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:project_skripsi/core/constant/colors.dart';
+import 'package:project_skripsi/core/constant/crucial.dart';
 
 class CardReportProduct extends StatelessWidget {
   final String productName;
   final String productPrice;
   final String quantity;
+  // final String? imageUrl;
 
-  CardReportProduct({
+  const CardReportProduct({
     super.key,
     required this.productName,
     required this.productPrice,
     required this.quantity,
+    // this.imageUrl
   });
 
   @override
@@ -32,32 +35,39 @@ class CardReportProduct extends StatelessWidget {
       child: Row(
         spacing: 8,
         children: [
-          Container(
-            padding: const EdgeInsets.all(4),
-            decoration: BoxDecoration(
-              color: Colors.grey.shade200,
-              borderRadius: BorderRadius.circular(8),
-            ),
-            width: 64,
-            height: 64,
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(8),
-              child: Image.network(
-                'https://oarfish-game-warthog.ngrok-free.app/api/uploads/1756986508507-385818711.png', // Ganti dengan URL gambar produk
-                fit: BoxFit.cover,
-              ),
-            ),
-          ),
+          // Container(
+          //   padding: const EdgeInsets.all(4),
+          //   decoration: BoxDecoration(
+          //     color: Colors.grey.shade200,
+          //     borderRadius: BorderRadius.circular(8),
+          //   ),
+          //   width: 64,
+          //   height: 64,
+          //   child: ClipRRect(
+          //     borderRadius: BorderRadius.circular(8),
+          //     child: 
+          //     SizedBox(
+                
+          //     )
+          //     // Image.network(
+          //     //   // "${AppCrucial.baseImageUrl}${imageUrl}",
+          //     //   // 'https://oarfish-game-warthog.ngrok-free.app/api/uploads/1756986508507-385818711.png', // Ganti dengan URL gambar produk
+          //     //   fit: BoxFit.cover,
+          //     // ),
+          //   ),
+          // ),
           Expanded(
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text(
                   productName,
+                  
                   style: Theme.of(context).textTheme.bodySmall?.copyWith(
                         color: AppColors.textColorPrimary,
                       ),
-                  overflow: TextOverflow.ellipsis,
+                  overflow: TextOverflow.fade,
+                  maxLines: 1,
                 ),
                 const SizedBox(height: 4),
                 Column(

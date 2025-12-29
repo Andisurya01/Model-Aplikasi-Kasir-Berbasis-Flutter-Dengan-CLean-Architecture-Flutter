@@ -1,8 +1,8 @@
-import 'package:project_skripsi/features/auth/data/datasources/auth_api.dart';
-import 'package:project_skripsi/features/auth/data/models/auth_model.dart';
-import 'package:project_skripsi/features/auth/domain/entities/auth.dart';
-import 'package:project_skripsi/features/auth/domain/entities/otp.dart';
-import 'package:project_skripsi/features/auth/domain/repositories/auth_repository.dart';
+import '../datasources/auth_api.dart';
+import '../models/auth_model.dart';
+import '../../domain/entities/auth.dart';
+import '../../domain/entities/otp.dart';
+import '../../domain/repositories/auth_repository.dart';
 
 class ApiAuthRepository implements AuthRepository {
   final AuthApi authApi;
@@ -13,14 +13,17 @@ class ApiAuthRepository implements AuthRepository {
   Future<Auth> login(Auth auth) async {
     final model = AuthModel(email: auth.email, password: auth.password);
     final response = await authApi.login(model);
-    return Auth(
-      username: response.username,
-      password: response.password,
-      email: response.email,
-      token: response.token,
-      message: response.message,
-      status: response.status,
-    );
+    final hasil = AuthModel.fromJson(response);
+    return hasil;
+    // Auth(
+    //   username: response.username,
+    //   password: response.password,
+    //   email: response.email,
+    //   token: response.token,
+    //   message: response.message,
+    //   status: response.status,
+    //   role: response.role,
+    // );
   }
 
   @override
@@ -42,11 +45,7 @@ class ApiAuthRepository implements AuthRepository {
   Future<Auth> resetPassword(Auth auth) async {
     final model = AuthModel(email: auth.email, password: auth.password);
     final response = await authApi.resetPassword(model);
-    return Auth(
-      password: response.password,
-      email: response.email,
-      message: response.message,
-      status: response.status,
-    );
+    final hasil = AuthModel.fromJsonforResetPassword(response);
+    return hasil;
   }
 }

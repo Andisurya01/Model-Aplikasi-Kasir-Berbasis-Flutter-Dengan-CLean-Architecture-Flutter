@@ -2,12 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:project_skripsi/core/constant/constant.dart';
 import 'package:project_skripsi/core/constant/crucial.dart';
-import 'package:project_skripsi/features/cashier/domain/entities/transaction_item.dart';
-import 'package:project_skripsi/features/cashier/presentation/controllers/cashier_product_controller.dart';
-import 'package:project_skripsi/features/cashier/presentation/controllers/transaction_controller.dart';
-import 'package:project_skripsi/features/cashier/presentation/widgets/cart.dart';
 import 'package:project_skripsi/core/widgets/category_list.dart';
-import 'package:project_skripsi/features/cashier/presentation/widgets/product_card.dart';
+import '../../domain/entities/transaction_item.dart';
+import '../controllers/cashier_product_controller.dart';
+import '../controllers/transaction_controller.dart';
+import '../widgets/cart.dart';
+import '../widgets/product_card.dart';
 import 'package:project_skripsi/core/widgets/search_input.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
@@ -94,17 +94,17 @@ class ProductGridPage extends StatelessWidget {
                     ],
                   ),
                 ),
-                // Obx(
-                //   () => CategoryList(
-                //     categories: controller.categories,
-                //     selectedCategory: controller.selectedCategory,
-                //     onCategorySelected: (categoryId) {
-                //       controller.selectedCategory.value = categoryId;
-                //       controller.fetchByCategoryAndSearch();
-                //     },
-                //     isLoading: controller.isLoading,
-                //   ),
-                // ),
+                Obx(
+                  () => CategoryList(
+                    categories: controller.categories,
+                    selectedCategory: controller.selectedCategory,
+                    onCategorySelected: (categoryId) {
+                      controller.selectedCategory.value = categoryId;
+                      controller.fetchByCategoryAndSearch();
+                    },
+                    isLoading: controller.isLoading,
+                  ),
+                ),
                 Obx(() {
                   if (controller.isLoading.value) {
                     return Expanded(
@@ -115,12 +115,13 @@ class ProductGridPage extends StatelessWidget {
                           physics: NeverScrollableScrollPhysics(),
                           gridDelegate:
                               SliverGridDelegateWithFixedCrossAxisCount(
-                            crossAxisCount: crossAxisCount,
-                            crossAxisSpacing: 12,
-                            mainAxisSpacing: 12,
-                            childAspectRatio: 0.793,
-                          ),
-                          itemCount: 6, // Jumlah placeholder yang ingin ditampilkan
+                                crossAxisCount: crossAxisCount,
+                                crossAxisSpacing: 12,
+                                mainAxisSpacing: 12,
+                                childAspectRatio: 0.793,
+                              ),
+                          itemCount:
+                              6, // Jumlah placeholder yang ingin ditampilkan
                           itemBuilder: (context, index) {
                             return Container(
                               decoration: BoxDecoration(
@@ -136,7 +137,9 @@ class ProductGridPage extends StatelessWidget {
                                       child: Container(
                                         width: double.infinity,
                                         decoration: BoxDecoration(
-                                          borderRadius: BorderRadius.circular(12),
+                                          borderRadius: BorderRadius.circular(
+                                            12,
+                                          ),
                                         ),
                                         padding: const EdgeInsets.all(8.0),
                                         clipBehavior: Clip.antiAlias,
@@ -170,7 +173,7 @@ class ProductGridPage extends StatelessWidget {
                       ),
                     );
                   }
-                  
+
                   return Expanded(
                     child: GridView.builder(
                       gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
@@ -181,12 +184,12 @@ class ProductGridPage extends StatelessWidget {
                       ),
                       itemCount: controller.products.length,
                       itemBuilder: (context, index) {
-                        print('Product count: ${controller.products.length}');
                         final product = controller.products[index];
                         return ProductCard(
+                          stock: product.stock,
                           name: product.name,
                           imageUrl:
-                              "${AppCrucial.baseImageUrl}uploads/1755537440467-759272933.png",
+                              "${AppCrucial.baseImageUrl}${product.image}",
                           price: product.price.toString(),
                           onAdd: () {
                             final cartController =

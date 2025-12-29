@@ -3,9 +3,9 @@ import 'package:get/get.dart';
 import 'package:project_skripsi/core/constant/colors.dart';
 import 'package:project_skripsi/core/services/socket_services.dart';
 import 'package:project_skripsi/core/utils/api_failure.dart';
-import 'package:project_skripsi/features/dashboard/domain/entities/product.dart';
-import 'package:project_skripsi/features/dashboard/domain/usecase/get_revenue_today_usecase.dart';
-import 'package:project_skripsi/features/dashboard/domain/usecase/get_top_product_usecase.dart';
+import '../../domain/entities/product.dart';
+import '../../domain/usecase/get_revenue_today_usecase.dart';
+import '../../domain/usecase/get_top_product_usecase.dart';
 
 class DashboardController extends GetxController {
   DashboardController(this.getTopProductUsecase, this.getRevenueTodayUsecase);
@@ -39,7 +39,7 @@ class DashboardController extends GetxController {
     try {
       final products = await getTopProductUsecase(
         startDate: '2023-01-01',
-        endDate: '2025-12-31',
+        endDate: '2100-12-31',
         take: 10,
         orderBy: 'desc',
       );

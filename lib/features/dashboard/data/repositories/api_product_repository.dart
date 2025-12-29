@@ -1,9 +1,9 @@
-import 'package:project_skripsi/features/dashboard/data/datasources/dashboard_api.dart';
-import 'package:project_skripsi/features/dashboard/data/models/product_model.dart';
-import 'package:project_skripsi/features/dashboard/data/models/revenue_model.dart';
-import 'package:project_skripsi/features/dashboard/domain/entities/product.dart';
-import 'package:project_skripsi/features/dashboard/domain/entities/revenue.dart';
-import 'package:project_skripsi/features/dashboard/domain/repositories/product_repository.dart';
+import '../datasources/dashboard_api.dart';
+import '../models/product_model.dart';
+import '../models/revenue_model.dart';
+import '../../domain/entities/product.dart';
+import '../../domain/entities/revenue.dart';
+import '../../domain/repositories/product_repository.dart';
 
 class ApiProductRepositoryDashboard implements ProductRepositoryDashboard {
   ApiProductRepositoryDashboard(this.productApi);

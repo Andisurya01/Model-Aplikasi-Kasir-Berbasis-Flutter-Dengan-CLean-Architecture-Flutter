@@ -1,4 +1,4 @@
-import 'package:project_skripsi/features/auth/domain/repositories/auth_repository.dart';
+import '../repositories/auth_repository.dart';
 
 class CheckingIsUserExist {
   final AuthRepository authRepository;

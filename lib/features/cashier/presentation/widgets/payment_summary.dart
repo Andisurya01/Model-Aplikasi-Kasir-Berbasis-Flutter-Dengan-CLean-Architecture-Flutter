@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:project_skripsi/core/constant/colors.dart';
-import 'package:project_skripsi/features/cashier/domain/entities/transaction_item.dart';
+import 'package:project_skripsi/core/utils/formater.dart';
+import '../../domain/entities/transaction_item.dart';
 
 class PaymentSummary extends StatelessWidget {
   final int? total;
@@ -14,10 +15,6 @@ class PaymentSummary extends StatelessWidget {
     this.change,
     this.items,
   });
-
-  String formatCurrency(num value) {
-    return 'Rp${value.toStringAsFixed(0)}';
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -88,7 +85,7 @@ class PaymentSummary extends StatelessWidget {
                             Padding(
                               padding: const EdgeInsets.symmetric(vertical: 4),
                               child: Text(
-                                formatCurrency(price),
+                                formatRupiah(price),
                                 textAlign: TextAlign.end,
                                 style: Theme.of(
                                   context,
@@ -100,7 +97,7 @@ class PaymentSummary extends StatelessWidget {
                             Padding(
                               padding: const EdgeInsets.symmetric(vertical: 4),
                               child: Text(
-                                formatCurrency(totalPrice),
+                                formatRupiah(totalPrice),
                                 textAlign: TextAlign.end,
                                 style: Theme.of(
                                   context,
@@ -148,7 +145,7 @@ class PaymentSummary extends StatelessWidget {
           ).textTheme.titleSmall?.copyWith(color: AppColors.textColorSecondary),
         ),
         Text(
-          formatCurrency(value),
+          formatRupiah(value),
           style: Theme.of(
             context,
           ).textTheme.titleSmall?.copyWith(color: AppColors.textColorPrimary),

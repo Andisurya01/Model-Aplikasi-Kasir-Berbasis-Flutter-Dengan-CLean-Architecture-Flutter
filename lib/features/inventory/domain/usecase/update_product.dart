@@ -1,7 +1,7 @@
 import 'dart:io';
 
-import 'package:project_skripsi/features/inventory/domain/entities/product.dart';
-import 'package:project_skripsi/features/inventory/domain/repositories/product_repository.dart';
+import '../entities/product.dart';
+import '../repositories/product_repository.dart';
 
 class UpdateProduct {
   UpdateProduct(this.repository);

@@ -2,11 +2,11 @@ import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:project_skripsi/core/constant/colors.dart';
-import 'package:project_skripsi/features/report/presentation/controllers/report_controller.dart';
-import 'package:project_skripsi/features/report/presentation/widgets/card_report_product.dart';
-import 'package:project_skripsi/features/report/presentation/widgets/date_picker_range.dart';
+import '../../controllers/report_controller.dart';
+import '../../widgets/card_report_product.dart';
+import '../../widgets/date_picker_range.dart';
 import 'package:project_skripsi/core/widgets/pagination_widget.dart';
-import 'package:project_skripsi/features/report/presentation/widgets/switch_data_chart.dart';
+import '../../widgets/switch_data_chart.dart';
 
 class ProductReport extends StatefulWidget {
   const ProductReport({super.key});
@@ -98,6 +98,52 @@ class _ProductReportState extends State<ProductReport> {
                                             .reduce((a, b) => a > b ? a : b) *
                                         1.2)
                                     : 10,
+                            barTouchData: BarTouchData(
+                              enabled: true,
+                              touchTooltipData: BarTouchTooltipData(
+                                getTooltipColor:
+                                    (group) => Colors.blueGrey.withOpacity(0.9),
+                                tooltipPadding: const EdgeInsets.all(8),
+                                tooltipMargin: 8,
+                                getTooltipItem: (
+                                  group,
+                                  groupIndex,
+                                  rod,
+                                  rodIndex,
+                                ) {
+                                  final product = data[groupIndex];
+                                  return BarTooltipItem(
+                                    '${product.productName}\n',
+                                    const TextStyle(
+                                      color: Colors.white,
+                                      fontWeight: FontWeight.bold,
+                                      fontSize: 14,
+                                    ),
+                                    children: [
+                                      TextSpan(
+                                        text:
+                                            'Revenue: ${product.totalRevenue?.toInt() ?? 0}\n',
+                                        style: const TextStyle(
+                                          color: Colors.white70,
+                                          fontSize: 12,
+                                          fontWeight: FontWeight.normal,
+                                        ),
+                                      ),
+                                      TextSpan(
+                                        text:
+                                            'Qty Sold: ${product.totalQuantity ?? 0}',
+                                        style: const TextStyle(
+                                          color: Colors.white70,
+                                          fontSize: 12,
+                                          fontWeight: FontWeight.normal,
+                                        ),
+                                      ),
+                                    ],
+                                  );
+                                },
+                              ),
+                            ),
+
                             barGroups:
                                 data.asMap().entries.map((entry) {
                                   return BarChartGroupData(
@@ -119,10 +165,10 @@ class _ProductReportState extends State<ProductReport> {
                               leftTitles: AxisTitles(
                                 sideTitles: SideTitles(
                                   showTitles: true,
-                                  reservedSize: 40,
+                                  reservedSize: 20,
                                   getTitlesWidget: (value, meta) {
                                     return Text(
-                                      "${(value ~/ 1000000)}Jt",
+                                      "${(value.toInt() * 1)}",
                                       style: Theme.of(
                                         Get.context!,
                                       ).textTheme.bodySmall?.copyWith(
@@ -136,6 +182,7 @@ class _ProductReportState extends State<ProductReport> {
                                 sideTitles: SideTitles(
                                   showTitles: true,
                                   reservedSize: 20,
+
                                   getTitlesWidget: (value, meta) {
                                     const style = TextStyle(
                                       color: Colors.black,
@@ -257,15 +304,19 @@ class _ProductReportState extends State<ProductReport> {
                           else
                             ...controller.topProducts.map((product) {
                               return Padding(
-                                padding:
-                                    const EdgeInsets.symmetric(vertical: 4.0),
+                                padding: const EdgeInsets.symmetric(
+                                  vertical: 4.0,
+                                ),
                                 child: CardReportProduct(
                                   productName: product.productName ?? 'Unknown',
                                   productPrice:
-                                      product.totalRevenue?.toStringAsFixed(0) ??
-                                          '0',
+                                      product.totalRevenue?.toStringAsFixed(
+                                        0,
+                                      ) ??
+                                      '0',
                                   quantity:
                                       product.totalQuantity?.toString() ?? '0',
+                                  // imageUrl: product.,
                                 ),
                               );
                             }).toList(),
@@ -275,9 +326,7 @@ class _ProductReportState extends State<ProductReport> {
                   ),
                 ),
 
-                PaginationWidget(
-                  controller: controller,
-                ),
+                PaginationWidget(controller: controller),
               ],
             );
           }),

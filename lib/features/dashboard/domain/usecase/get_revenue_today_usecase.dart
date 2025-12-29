@@ -1,5 +1,5 @@
-import 'package:project_skripsi/features/dashboard/domain/entities/revenue.dart';
-import 'package:project_skripsi/features/dashboard/domain/repositories/product_repository.dart';
+import '../entities/revenue.dart';
+import '../repositories/product_repository.dart';
 
 class GetRevenueTodayUsecase {
   final ProductRepositoryDashboard repository;

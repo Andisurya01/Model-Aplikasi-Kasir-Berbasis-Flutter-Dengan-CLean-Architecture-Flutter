@@ -1,9 +1,9 @@
 import 'package:get/get.dart';
-import 'package:project_skripsi/features/cashier/domain/entities/category.dart';
-import 'package:project_skripsi/features/cashier/domain/usecases/get_categories.dart';
-import 'package:project_skripsi/features/cashier/domain/usecases/get_products.dart';
-import 'package:project_skripsi/features/cashier/domain/entities/product.dart';
-import 'package:project_skripsi/features/cashier/domain/usecases/get_products_by_category_and_search.dart';
+import '../../domain/entities/category.dart';
+import '../../domain/usecases/get_categories.dart';
+import '../../domain/usecases/get_products.dart';
+import '../../domain/entities/product.dart';
+import '../../domain/usecases/get_products_by_category_and_search.dart';
 class CashierProductController extends GetxController {
   CashierProductController(this.getProducts, this.fetchCategories, this.getProductsByCategoryAndSearch);
 
@@ -30,7 +30,6 @@ class CashierProductController extends GetxController {
   @override
   void onInit() {
     super.onInit();
-    print("ProductController initialized");
     // fetch();
     fetchByCategoryAndSearch();
     getCategories();

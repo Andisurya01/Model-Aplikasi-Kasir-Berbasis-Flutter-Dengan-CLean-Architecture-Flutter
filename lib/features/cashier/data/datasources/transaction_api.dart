@@ -2,27 +2,36 @@ import 'dart:convert';
 
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
-import 'package:get/get.dart';
+import 'package:project_skripsi/core/constant/crucial.dart';
+import 'package:project_skripsi/core/services/local_storage_service.dart';
 import 'package:project_skripsi/core/utils/api_failure.dart';
-import 'package:project_skripsi/features/auth/presentation/controllers/auth_controller.dart';
-import 'package:project_skripsi/features/cashier/domain/entities/payment.dart';
+import '../../domain/entities/payment.dart';
 import '../models/transaction_model.dart';
 
 class TransactionApi {
-  TransactionApi(this.dio);
+  TransactionApi(this.dio, this.localStorage);
   final Dio dio;
-  AuthController authController = Get.find<AuthController>();
+  final LocalStorageService localStorage;
+
+  String _requireToken() {
+    final token = localStorage.getToken();
+    if (token == null || token.isEmpty) {
+      throw ApiFailure('Token tidak ditemukan. Silakan login ulang.');
+    }
+    return token;
+  }
 
   Future<TransactionModel> createTransaction(
     TransactionModel transaction,
   ) async {
+    final token = _requireToken();
     final response = await dio.post(
       "/transactions/midtrans",
       data: transaction.toJson(),
       options: Options(
         headers: {
           'Content-Type': 'application/json',
-          'Authorization': 'Bearer ${authController.storage.getToken() ?? ''}',
+          'Authorization': 'Bearer $token',
         },
       ),
     );
@@ -48,6 +57,52 @@ class TransactionApi {
     }
 
     return trx;
+  }
+
+  Future<TransactionModel> createCashTransaction(
+    TransactionModel transaction,
+  ) async {
+    try {
+      final token = _requireToken();
+      final response = await dio.post(
+        "/transactions/cash",
+        data: transaction.toJson(),
+        options: Options(
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer $token',
+          },
+        ),
+      );
+      print(
+        "DEBUG: Cash Transaction API response status: ${response.statusCode}",
+      );
+      if (response.statusCode == 200 || response.statusCode == 201) {
+        debugPrint(
+          "Cash Transaction API Response: ${jsonEncode(response.data)}",
+          wrapWidth: 1024,
+        );
+        final data = response.data;
+        final trx = TransactionModel.fromJson(data);
+        return trx;
+      } else {
+        throw ApiFailure('Failed to create cash transaction');
+      }
+    } on DioException catch (e) {
+      String message = 'Terjadi kesalahan. Coba lagi.';
+      final status = e.response?.statusCode;
+
+      final data = e.response?.data;
+      if (data is Map && data['error'] != null) {
+        message = data['error'].toString();
+      } else if (e.message != null) {
+        message = e.message!;
+      }
+
+      throw ApiFailure(message, statusCode: status);
+    } catch (e) {
+      throw ApiFailure('Gagal terhubung ke server');
+    }
   }
 
   Future<TransactionModel> getTransactionById(String id) async {
@@ -77,6 +132,7 @@ class TransactionApi {
     int skip,
   ) async {
     try {
+      final token = _requireToken();
       final response = await dio.get(
         "/transactions/status/pending",
         queryParameters: {
@@ -88,8 +144,7 @@ class TransactionApi {
         options: Options(
           headers: {
             'Content-Type': 'application/json',
-            'Authorization':
-                'Bearer ${authController.storage.getToken() ?? ''}',
+            'Authorization': 'Bearer $token',
           },
         ),
       );

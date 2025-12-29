@@ -1,5 +1,5 @@
 import 'dart:io';
-import 'package:project_skripsi/features/inventory/domain/entities/product.dart';
+import '../entities/product.dart';
 
 abstract class ProductRepositoryInventory {
   Future<List<InventoryProduct>> getProducts();

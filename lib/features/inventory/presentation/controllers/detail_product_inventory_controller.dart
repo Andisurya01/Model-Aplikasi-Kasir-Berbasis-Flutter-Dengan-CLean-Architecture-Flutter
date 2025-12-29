@@ -2,8 +2,8 @@ import 'package:get/get.dart';
 import 'package:project_skripsi/core/constant/feedback.dart';
 import 'package:project_skripsi/core/services/socket_services.dart';
 import 'package:project_skripsi/core/utils/api_failure.dart';
-import 'package:project_skripsi/features/inventory/domain/usecase/add_stock.dart';
-import 'package:project_skripsi/features/inventory/domain/usecase/change_status_active.dart';
+import '../../domain/usecase/add_stock.dart';
+import '../../domain/usecase/change_status_active.dart';
 import '../../domain/entities/product.dart';
 import '../../domain/usecase/get_prodict_by_id_usecase.dart';
 
@@ -39,22 +39,23 @@ class DetailProductController extends GetxController {
     super.onInit();
     print("InventoryController initialized");
     // fetch();
-    _initSocketListeners();
+    // _initSocketListeners();
   }
 
-  void _initSocketListeners() {
-    final socket = Get.find<SocketService>().socket;
+  // void _initSocketListeners() {
+  //   final socket = Get.find<SocketService>().socket;
 
-    socket?.on("product data updated", (data) {
-      print("🔄 Socket event: product data updated → $data");
-      fetchProduct(data['id']);
-    });
-  }
+  //   socket?.on("product data updated", (data) {
+  //     print("🔄 Socket event: product data updated → $data");
+  //     fetchProduct(data['id']);
+  //   });
+  // }
 
   Future<void> fetchProduct(String id) async {
     isLoading.value = true;
     try {
       final result = await getProductByIdUseCase(id);
+      print("test category${result.category?.name}");
       product.value = result;
       isActive.value = result.isActive ?? false;
     } catch (e) {

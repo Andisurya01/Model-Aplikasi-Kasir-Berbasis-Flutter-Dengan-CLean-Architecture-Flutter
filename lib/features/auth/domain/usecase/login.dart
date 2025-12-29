@@ -1,5 +1,5 @@
-import 'package:project_skripsi/features/auth/domain/entities/auth.dart';
-import 'package:project_skripsi/features/auth/domain/repositories/auth_repository.dart';
+import '../entities/auth.dart';
+import '../repositories/auth_repository.dart';
 
 class Login {
   AuthRepository authRepository;

@@ -1,5 +1,5 @@
-import 'package:project_skripsi/features/dashboard/domain/entities/product.dart';
-import 'package:project_skripsi/features/dashboard/domain/entities/revenue.dart';
+import '../entities/product.dart';
+import '../entities/revenue.dart';
 
 abstract class ProductRepositoryDashboard {
   Future<List<Product>> getTopProducts({

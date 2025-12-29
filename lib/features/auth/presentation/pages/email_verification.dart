@@ -3,8 +3,8 @@ import 'package:get/get.dart';
 import 'package:project_skripsi/core/constant/colors.dart';
 import 'package:project_skripsi/core/utils/validator/validator_input.dart';
 import 'package:project_skripsi/core/widgets/text_field.dart';
-import 'package:project_skripsi/features/auth/presentation/controllers/auth_controller.dart';
-import 'package:project_skripsi/features/auth/presentation/widgets/custom_modal.dart';
+import '../controllers/auth_controller.dart';
+import '../widgets/custom_modal.dart';
 
 class EmailVerificationPage extends StatelessWidget {
   EmailVerificationPage({super.key});

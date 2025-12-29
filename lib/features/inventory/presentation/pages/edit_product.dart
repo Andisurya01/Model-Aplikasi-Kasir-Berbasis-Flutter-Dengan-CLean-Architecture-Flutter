@@ -3,7 +3,7 @@ import 'package:get/get.dart';
 import 'package:project_skripsi/core/widgets/dropdown_field.dart';
 import 'package:project_skripsi/core/widgets/number_field.dart';
 import 'package:project_skripsi/core/widgets/text_field.dart';
-import 'package:project_skripsi/features/inventory/presentation/controllers/inventory_controller.dart';
+import '../controllers/inventory_controller.dart';
 
 class EditProductPage extends StatefulWidget {
   const EditProductPage({super.key});

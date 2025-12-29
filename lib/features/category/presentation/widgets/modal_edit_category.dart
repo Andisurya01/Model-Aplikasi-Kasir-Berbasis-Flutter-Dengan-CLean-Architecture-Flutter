@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:project_skripsi/core/constant/colors.dart';
 import 'package:project_skripsi/core/widgets/text_field.dart';
-import 'package:project_skripsi/features/category/presentation/controllers/category_controller.dart';
+import '../controllers/category_controller.dart';
 
 class ModalEditCategory extends StatelessWidget {
   ModalEditCategory({super.key});

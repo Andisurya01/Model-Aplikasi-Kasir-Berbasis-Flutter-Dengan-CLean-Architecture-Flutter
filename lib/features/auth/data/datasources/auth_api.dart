@@ -1,34 +1,26 @@
 import 'package:dio/dio.dart';
 import 'package:project_skripsi/core/utils/api_failure.dart';
-import 'package:project_skripsi/features/auth/data/models/auth_model.dart';
-import 'package:project_skripsi/features/auth/domain/entities/otp.dart';
+import '../models/auth_model.dart';
+import '../../domain/entities/otp.dart';
 
 class AuthApi {
   final Dio dio;
   AuthApi(this.dio);
 
-  Future<AuthModel> login(AuthModel authModel) async {
+  Future<dynamic> login(AuthModel authModel) async {
     try {
       final response = await dio.post('/auth/login', data: authModel.toJson());
-
-      print("DEBUG: Login response $response");
-
-      // Jika sampai sini tanpa exception, berarti status 2xx (default Dio)
-      return AuthModel.fromJson(response.data);
+      print('test api${response.data['data']['user']}');
+      return response.data;
     } on DioException catch (e) {
-      print("DEBUG: Dio error $e");
-      // Ambil pesan dari body API kalau ada
       String message = 'Terjadi kesalahan. Coba lagi.';
       final status = e.response?.statusCode;
-      print("DEBUG: Dio error $e");
-
       final data = e.response?.data;
       if (data is Map && data['message'] != null) {
         message = data['message'].toString();
       } else if (e.message != null) {
         message = e.message!;
       }
-
       throw ApiFailure(message, statusCode: status);
     } catch (_) {
       throw ApiFailure('Gagal terhubung ke server');
@@ -127,7 +119,7 @@ class AuthApi {
     }
   }
 
-  Future<AuthModel> resetPassword(AuthModel auth) async {
+  Future<dynamic> resetPassword(AuthModel auth) async {
     try {
       final response = await dio.post(
         '/users/reset_password',
@@ -135,7 +127,8 @@ class AuthApi {
       );
 
       if (response.statusCode == 200 || response.statusCode == 201) {
-        return AuthModel.fromJson(response.data);
+        print(response.data);
+        return response.data;
       } else {
         throw ApiFailure(
           response.data["message"] ?? "Unexpected error",

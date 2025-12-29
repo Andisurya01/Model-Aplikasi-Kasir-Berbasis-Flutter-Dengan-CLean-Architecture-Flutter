@@ -1,4 +1,4 @@
-import 'package:project_skripsi/features/report/domain/entities/reports.dart';
+import '../../domain/entities/reports.dart';
 
 class ReportModel extends ReportEntity{
   ReportModel({

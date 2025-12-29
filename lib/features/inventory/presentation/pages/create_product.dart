@@ -4,7 +4,7 @@ import 'package:project_skripsi/core/utils/validator/validator_input.dart';
 import 'package:project_skripsi/core/widgets/dropdown_field.dart';
 import 'package:project_skripsi/core/widgets/number_field.dart';
 import 'package:project_skripsi/core/widgets/text_field.dart';
-import 'package:project_skripsi/features/inventory/presentation/controllers/inventory_controller.dart';
+import '../controllers/inventory_controller.dart';
 
 class CreateProductPage extends StatefulWidget {
   const CreateProductPage({super.key});
@@ -38,7 +38,7 @@ class _CreateProductPageState extends State<CreateProductPage> {
               Form(
                 key: _formKey,
                 child: Column(
-                  // spacing: 16,
+                  spacing: 12,
                   children: [
                     // Preview gambar
                     file == null

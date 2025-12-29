@@ -25,6 +25,16 @@ String formatDate(String? dateString) {
   }
 }
 
+String formatDateDetail(String? dateString) {
+  if (dateString == null || dateString.isEmpty) return '-';
+  try {
+    final date = DateTime.parse(dateString).toLocal();
+    return DateFormat('d MMMM yyyy', 'id_ID').format(date);
+  } catch (e) {
+    return dateString;
+  }
+}
+
 /// ⏰ Format tanggal + jam (ISO 8601)
 /// Contoh: 2025-08-20T16:25:35.204Z → 20 Agustus 2025, 23:25
 String formatDateTime(String? dateString) {

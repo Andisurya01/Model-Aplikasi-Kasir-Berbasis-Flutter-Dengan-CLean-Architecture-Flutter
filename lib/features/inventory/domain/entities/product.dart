@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:project_skripsi/features/inventory/domain/entities/category.dart';
+import 'package:project_skripsi/features/category/data/models/category_model.dart';
 
 class InventoryProduct {
   final String id;
@@ -15,7 +15,7 @@ class InventoryProduct {
   final int? statusCode;
   final DateTime? createdAt;
   final DateTime? updatedAt;
-  final CategoryInventory? category;
+  final CategoryModel? category;
 
   InventoryProduct({
     required this.id,

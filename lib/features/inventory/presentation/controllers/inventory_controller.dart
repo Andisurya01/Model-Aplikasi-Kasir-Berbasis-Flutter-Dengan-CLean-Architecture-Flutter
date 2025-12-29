@@ -6,13 +6,13 @@ import 'package:image_picker/image_picker.dart';
 import 'package:project_skripsi/core/constant/colors.dart';
 import 'package:project_skripsi/core/services/socket_services.dart';
 import 'package:project_skripsi/core/utils/api_failure.dart';
-import 'package:project_skripsi/features/inventory/domain/entities/category.dart';
-import 'package:project_skripsi/features/inventory/domain/usecase/get_categories.dart';
-import 'package:project_skripsi/features/inventory/domain/usecase/get_prodict_by_id_usecase.dart';
-import 'package:project_skripsi/features/inventory/domain/usecase/get_products.dart';
-import 'package:project_skripsi/features/inventory/domain/usecase/create_products.dart';
-import 'package:project_skripsi/features/inventory/domain/usecase/get_products_by_category_and_search_inventory.dart';
-import 'package:project_skripsi/features/inventory/domain/usecase/update_product.dart';
+import 'package:project_skripsi/features/category/domain/entities/category_entity.dart';
+import 'package:project_skripsi/features/category/domain/usecase/get_categories.dart';
+import '../../domain/usecase/get_prodict_by_id_usecase.dart';
+import '../../domain/usecase/get_products.dart';
+import '../../domain/usecase/create_products.dart';
+import '../../domain/usecase/get_products_by_category_and_search_inventory.dart';
+import '../../domain/usecase/update_product.dart';
 import '../../domain/entities/product.dart';
 
 class InventoryController extends GetxController {
@@ -29,12 +29,12 @@ class InventoryController extends GetxController {
   final CreateProduct createProduct;
   final GetProductByIdUsecase getProductByIdUseCase;
   final GetProductsByCategoryAndSearchInventory getProductsByCategoryAndSearch;
-  final GetCategoriesInventory fetchCategories;
+  final GetCategories fetchCategories;
   final UpdateProduct updateProduct;
 
   // State
   final selectedCategory = "".obs;
-  final categories = <CategoryInventory>[].obs;
+  final categories = <CategoryEntity>[].obs;
   final products = <InventoryProduct>[].obs;
   final product = Rxn<InventoryProduct>();
   final isLoading = false.obs;
@@ -70,15 +70,22 @@ class InventoryController extends GetxController {
     socket?.on("product stock added", (data) {
       print("📦 Socket event: product stock added → $data");
       fetch();
+      getProductById(id.value);
     });
 
     socket?.on("product status changed", (data) {
       print("🔄 Socket event: product status changed → $data");
       fetch();
+      getProductById(id.value);
     });
 
     socket?.on("product data updated", (data) {
       print("🔄 Socket event: product data updated → $data");
+      fetch();
+      getProductById(id.value);
+    });
+    socket?.on("product data posted", (data) {
+      print("🔄 Socket event: product data posted → $data");
       fetch();
     });
   }
@@ -93,6 +100,7 @@ class InventoryController extends GetxController {
     try {
       final response = await getProducts();
       print("DEBUG: response length = ${response.length}");
+      print("Test Category ${response[0].name}");
       products.assignAll(response);
     } catch (e) {
       errorMessage.value = 'Gagal memuat produk';
@@ -105,12 +113,11 @@ class InventoryController extends GetxController {
     isLoading.value = true;
     errorMessage.value = null;
     try {
-      print("Fetching products by category and search...");
       final productList = await getProductsByCategoryAndSearch(
         selectedCategory.value,
         searchInput.value,
       );
-      print("Category: ${productList[0].category?.id}");
+      print("Category: ${productList[0].category}");
       print("Products fetched: ${productList.length}");
       products.assignAll(productList);
     } catch (e) {
@@ -161,7 +168,7 @@ class InventoryController extends GetxController {
       );
       print("Product created: $product");
       products.add(product);
-      Get.back();
+      Get.offNamed('/main');
       Get.snackbar('Sukses', 'Produk berhasil ditambahkan');
     } catch (e) {
       Get.snackbar('Error', 'Gagal membuat produk');
@@ -177,7 +184,8 @@ class InventoryController extends GetxController {
       final payload = {
         "name": nameCtrl.value.isEmpty ? null : nameCtrl.value,
         "description": descCtrl.value.isEmpty ? null : descCtrl.value,
-        "categoryId": selectedCategory.value.isEmpty ? null : selectedCategory.value,
+        "categoryId":
+            selectedCategory.value.isEmpty ? null : selectedCategory.value,
         "price": priceCtrl.value == 0 ? null : priceCtrl.value,
         "imageFile": selectedImage.value,
       };
@@ -189,11 +197,12 @@ class InventoryController extends GetxController {
         description: descCtrl.value.isEmpty ? null : descCtrl.value,
         categoryId:
             selectedCategory.value.isEmpty ? null : selectedCategory.value,
-        price: priceCtrl.value == 0 ? null : priceCtrl.value,
+        price: priceCtrl.value == 0 ? null : priceCtrl.value.toInt(),
         imageFile: selectedImage.value,
       );
 
       print("✅ Product updated: ${result.id}, active=${result.isActive}");
+      Get.back();
       Get.snackbar("Success", "Product updated!");
     } on ApiFailure catch (e) {
       Get.defaultDialog(

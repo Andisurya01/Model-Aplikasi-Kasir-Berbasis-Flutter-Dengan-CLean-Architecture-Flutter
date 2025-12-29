@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:project_skripsi/core/constant/colors.dart';
-import 'package:project_skripsi/features/cashier/domain/entities/transaction_item.dart';
-import 'package:project_skripsi/features/cashier/presentation/controllers/transaction_controller.dart';
+import 'package:project_skripsi/core/utils/formater.dart';
+import '../../domain/entities/transaction_item.dart';
+import '../controllers/transaction_controller.dart';
 
 class ProductCartCard extends StatelessWidget {
   final TransactionItem item;
@@ -23,25 +24,6 @@ class ProductCartCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         spacing: 8,
         children: [
-          // Container(
-          //   height: 64,
-          //   width: 64,
-          //   padding: const EdgeInsets.all(4),
-          //   decoration: BoxDecoration(
-          //     borderRadius: BorderRadius.circular(8),
-          //     color: AppColors.backgroundWhite,
-          //   ),
-          //   child: Center(
-          //     child: ClipRRect(
-          //       borderRadius: BorderRadius.circular(8),
-          //       child: Image.network(
-          //         "${AppCrucial.baseImageUrl}${item.image}",
-          //         width: 64,
-          //         fit: BoxFit.cover,
-          //       ),
-          //     ),
-          //   ),
-          // ),
           Expanded(
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -58,7 +40,7 @@ class ProductCartCard extends StatelessWidget {
                       ),
                     ),
                     Text(
-                      "Rp${item.price}",
+                      formatRupiah(item.price),
                       style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                         color: AppColors.textColorPrimary,
                       ),

@@ -1,4 +1,4 @@
-import 'package:project_skripsi/features/auth/domain/entities/otp.dart';
+import '../entities/otp.dart';
 
 import '../repositories/auth_repository.dart';
 

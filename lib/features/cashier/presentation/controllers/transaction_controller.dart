@@ -1,11 +1,14 @@
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
+import 'package:project_skripsi/core/constant/crucial.dart';
+import 'package:project_skripsi/core/constant/feedback.dart';
 import 'package:project_skripsi/core/services/socket_services.dart';
 import 'package:project_skripsi/core/utils/api_failure.dart';
-import 'package:project_skripsi/features/cashier/domain/usecases/get_pending_transaction.dart';
-import 'package:project_skripsi/features/cashier/domain/usecases/get_transaction_byId.dart';
-import 'package:project_skripsi/features/cashier/presentation/page/detail_payment.dart';
-import 'package:project_skripsi/features/cashier/presentation/widgets/payment_midtrans.dart';
+import 'package:project_skripsi/features/cashier/domain/usecases/create_cash_transaction.dart';
+import '../../domain/usecases/get_pending_transaction.dart';
+import '../../domain/usecases/get_transaction_byId.dart';
+import '../page/detail_payment.dart';
+import '../widgets/payment_midtrans.dart';
 import '../../domain/entities/transaction.dart';
 import '../../domain/entities/transaction_item.dart';
 import '../../domain/usecases/create_transaction.dart';
@@ -15,9 +18,11 @@ class TransactionController extends GetxController {
     this.createTransaction,
     this.getTransactionById,
     this.getPendingTransaction,
+    this.createCashTransaction,
   );
 
   final CreateTransaction createTransaction;
+  final CreateCashTransaction createCashTransaction;
   final GetTransactionById getTransactionById;
   final GetPendingTransaction getPendingTransaction;
 
@@ -26,9 +31,14 @@ class TransactionController extends GetxController {
   final transactionId = ''.obs;
   final cartItems = <TransactionItem>[].obs;
   final isLoading = false.obs;
-
   final errorMessage = RxnString();
 
+  // Variable for transaction
+  final amountPaid = 0.obs;
+  int get total =>
+      cartItems.fold(0, (sum, item) => sum + (item.price * item.quantity));
+
+  // Socket Service
   final socketService = SocketService();
 
   // Date Range
@@ -56,12 +66,16 @@ class TransactionController extends GetxController {
         Get.snackbar("SOCKET", "Redirecting to detail payment...");
         Get.off(() => DetailPayment());
       });
-
       // fetchTransactionById(transactionId);
     });
+    socketService.socket!.on("transaction cash:create", (data) {
+      // print("AWWW Transaction create: ${data.total}");
+      fetchPendingTransaction();
+    });
+
     socketService.socket!.on("transaction:create", (data) {
-      print("AWWW Transaction create: ${data.total}");
-      // fetchTransactionById(data.toString());
+      // print("AWWW Transaction create: ${data.total}");
+      fetchPendingTransaction();
     });
 
     socketService.socket!.on("transaction:find", (data) {
@@ -69,6 +83,14 @@ class TransactionController extends GetxController {
       // fetchTransactionById(data.toString());
     });
     print({totalPages, hasNextPage, hasPrevPage, pendingTransactions.length});
+  }
+
+  void clearTransaction() {
+    amountPaid.value = 0;
+    transactionId.value = '';
+    transaction.value = null;
+    // Clear cart items juga
+    cartItems.clear();
   }
 
   void addToCart(TransactionItem item) {
@@ -164,9 +186,54 @@ class TransactionController extends GetxController {
     }
   }
 
+  Future<void> cashTransaction() async {
+    isLoading.value = true;
+    try {
+      final transaction = Transaction(
+        paymentType: "CASH",
+        discount: 0,
+        amountPaid: amountPaid.value,
+        items: cartItems,
+      );
+
+      // print("Request transaction (CASH):");
+      // print("PaymentType: ${transaction.paymentType}");
+      // print("AmountPaid: ${transaction.amountPaid}");
+      // print("Discount: ${transaction.discount}");
+      // print("TotalPrice: $totalPrice");
+      // print("Items count: ${transaction.items.length}");
+      // for (var i = 0; i < transaction.items.length; i++) {
+      //   final item = transaction.items[i];
+      //   print(
+      //     "Item[$i]: productId=${item.productId}, name=${item.productName}, price=${item.price}, quantity=${item.quantity}, image=${item.image}",
+      //   );
+      // }
+
+      final response = await createCashTransaction(transaction);
+      print("Response: $response");
+      final id = response.payment?.transactionId;
+      transactionId.value = id.toString();
+      print(transactionId.value);
+      cartItems.clear();
+      Get.snackbar("Sukses", "Transaksi berhasil dibuat");
+      Get.to(() => DetailPayment());
+    } on ApiFailure catch (e) {
+      AppFeedback.showDialog(
+        title: "Error ${e.statusCode ?? ""}",
+        message: e.message,
+      );
+      errorMessage.value = e.message;
+    } catch (e) {
+      errorMessage.value = 'Terjadi kesalahan tidak terduga';
+    } finally {
+      isLoading.value = false;
+    }
+  }
+
   Future<void> submitTransaction() async {
     isLoading.value = true;
     try {
+      print(AppCrucial.token);
       final transaction = Transaction(
         paymentType: "MIDTRANS",
         discount: 0,

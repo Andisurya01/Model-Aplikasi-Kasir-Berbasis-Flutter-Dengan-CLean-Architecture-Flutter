@@ -11,15 +11,19 @@ import 'package:project_skripsi/features/category/presentation/controllers/categ
 class CategoryBinding extends Bindings {
   @override
   void dependencies() {
-    Get.lazyPut<CategoryApi>(() => CategoryApi(Get.find<Dio>()));
+    Get.lazyPut<CategoryApi>(() => CategoryApi(Get.find<Dio>()), fenix: true);
 
     //repository
     Get.lazyPut<CategoryRepository>(
       () => ApiCategoryRepository(Get.find<CategoryApi>()),
+      fenix: true,
     );
 
     //usecase
-    Get.lazyPut(() => GetCategories(Get.find<CategoryRepository>()));
+    Get.lazyPut(
+      () => GetCategories(Get.find<CategoryRepository>()),
+      fenix: true,
+    );
     Get.lazyPut(() => UpdateCategory(Get.find<CategoryRepository>()));
     Get.lazyPut(() => CreateCategory(Get.find<CategoryRepository>()));
     //controller

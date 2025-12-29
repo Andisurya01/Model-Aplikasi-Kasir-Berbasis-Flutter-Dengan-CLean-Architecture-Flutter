@@ -1,5 +1,5 @@
-import 'package:project_skripsi/features/dashboard/domain/entities/product.dart';
-import 'package:project_skripsi/features/dashboard/domain/repositories/product_repository.dart';
+import '../entities/product.dart';
+import '../repositories/product_repository.dart';
 
 class GetTopProductUsecase {
   final ProductRepositoryDashboard productRepository;

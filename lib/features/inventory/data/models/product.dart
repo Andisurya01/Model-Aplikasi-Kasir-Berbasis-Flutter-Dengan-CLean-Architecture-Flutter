@@ -1,6 +1,6 @@
 import 'package:dio/dio.dart';
-import 'package:project_skripsi/features/inventory/domain/entities/category.dart';
-import 'package:project_skripsi/features/inventory/domain/entities/product.dart';
+import 'package:project_skripsi/features/category/data/models/category_model.dart';
+import '../../domain/entities/product.dart';
 
 class InventoryProductModel extends InventoryProduct {
   InventoryProductModel({
@@ -40,36 +40,50 @@ class InventoryProductModel extends InventoryProduct {
 
       statusCode: json['statusCode'],
       category: json['category'] != null
-          ? CategoryInventory.fromJson(json['category'])
+          ? CategoryModel.fromJson(json['category'])
           : null,
     );
   }
 
-  /// dipakai kalau mau update/create
   Future<FormData> toFormData() async {
-    return FormData.fromMap({
-      "name": name,
-      "description": description,
-      "categoryId": categoryId,
-      "price": price,
-      "stock": stock,
-      "isActive": isActive,
-      if (imageFile != null)
-        "image": await MultipartFile.fromFile(
-          imageFile!.path,
-          filename: imageFile!.path.split('/').last,
-        ),
+  try {
+    final map = <String, dynamic>{
+      "name": name ?? '',
+      "description": description ?? '',
+      "categoryId": categoryId ?? '',
+      "price": price ?? 0,
+      "stock": stock ?? 0,
+      "isActive": isActive ?? true,
+    };
 
-      // final form = FormData.fromMap({
-      //   ...body,
-      //   if (imageFile != null)
-      //     'image': await MultipartFile.fromFile(
-      //       imageFile.path,
-      //       filename: imageFile.path.split('/').last,
-      //     ),
-      // });
-    });
+    // Tambahkan image jika ada
+    if (imageFile != null) {
+      final fileName = imageFile!.path.split('/').last;
+      map["image"] = await MultipartFile.fromFile(
+        imageFile!.path,
+        filename: fileName,
+        // Tambahkan content type jika diperlukan
+        // contentType: MediaType('image', 'jpeg'),
+      );
+      print('Image added to FormData: $fileName');
+    } else {
+      print('No image file or file does not exist');
+    }
+
+    print('ini map ${map}');
+
+    return FormData.fromMap(map);
+  } catch (e) {
+    print('Error creating FormData: $e');
+    rethrow;
   }
+}
+// if (imageFile != null)
+//         "image": await MultipartFile.fromFile(
+//           imageFile!.path,
+//           filename: imageFile!.path.split('/').last,
+//         ),
+
 
   InventoryProduct toEntity() {
     return InventoryProduct(

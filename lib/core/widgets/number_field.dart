@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:project_skripsi/core/constant/colors.dart';
+import 'package:project_skripsi/core/utils/formater.dart';
 
 typedef Validator = String? Function(String? value);
 
@@ -26,7 +27,7 @@ class CustomNumberField extends StatelessWidget {
       controller: controller,
       keyboardType: TextInputType.number,
       inputFormatters: [
-        FilteringTextInputFormatter.digitsOnly, // hanya angka
+        FilteringTextInputFormatter.digitsOnly, 
       ],
       style: Theme.of(
         context,
@@ -38,8 +39,8 @@ class CustomNumberField extends StatelessWidget {
           right: 16,
           bottom: 8,
         ),
-        labelText: labelText,
-        hintText: hintText,
+        labelText: formatRupiah(int.tryParse(labelText) ?? 0),
+        hintText: formatRupiah(int.tryParse(hintText) ?? 0),
         floatingLabelAlignment: FloatingLabelAlignment.start,
         floatingLabelBehavior: FloatingLabelBehavior.never,
       ),

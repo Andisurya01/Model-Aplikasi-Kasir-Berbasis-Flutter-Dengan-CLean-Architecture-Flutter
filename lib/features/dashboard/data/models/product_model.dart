@@ -1,4 +1,4 @@
-import 'package:project_skripsi/features/dashboard/domain/entities/product.dart';
+import '../../domain/entities/product.dart';
 
 class ProductModel extends Product {
   ProductModel({

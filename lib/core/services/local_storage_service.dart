@@ -4,6 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 class LocalStorageService {
   static const _keyToken = 'token';
   static const _keyLoggedIn = 'is_logged_in';
+  static const _role = '';
 
   final SharedPreferences _prefs;
 
@@ -20,6 +21,19 @@ class LocalStorageService {
 
   Future<void> clearToken() async {
     await _prefs.remove(_keyToken);
+  }
+
+  //role
+  Future<void> saveRole(String role) async {
+    await _prefs.setString(_role, role);
+  }
+
+  String? getRole() {
+    return _prefs.getString(_role);
+  }
+
+  Future<void> clearRole() async {
+    await _prefs.remove(_role);
   }
 
   // Status login

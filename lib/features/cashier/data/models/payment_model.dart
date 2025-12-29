@@ -1,4 +1,4 @@
-import 'package:project_skripsi/features/cashier/domain/entities/payment.dart';
+import '../../domain/entities/payment.dart';
 
 class PaymentModel extends Payment {
   PaymentModel({

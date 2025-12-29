@@ -1,9 +1,9 @@
 // import '../../domain/entities/product.dart';
 // import '../../domain/repositories/product_repository.dart';
 // import '../datasources/product_api.dart';
-import 'package:project_skripsi/features/cashier/domain/entities/product.dart';
-import 'package:project_skripsi/features/cashier/domain/repositories/product_repository.dart';
-import 'package:project_skripsi/features/cashier/data/datasources/product_api.dart';
+import '../../domain/entities/product.dart';
+import '../../domain/repositories/product_repository.dart';
+import '../datasources/product_api.dart';
 
 class ApiProductRepository implements ProductRepository {
   ApiProductRepository(this.api);

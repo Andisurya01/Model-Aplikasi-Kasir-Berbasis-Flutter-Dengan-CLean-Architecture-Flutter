@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:project_skripsi/features/cashier/presentation/controllers/transaction_controller.dart';
-import 'package:project_skripsi/features/cashier/presentation/widgets/order_id_card.dart';
-import 'package:project_skripsi/features/cashier/presentation/widgets/payment_summary.dart';
+import '../controllers/transaction_controller.dart';
+import '../widgets/order_id_card.dart';
+import '../widgets/payment_summary.dart';
 
 class DetailPayment extends StatefulWidget {
   DetailPayment({super.key});
@@ -65,14 +65,26 @@ class _DetailPaymentState extends State<DetailPayment> {
                   ),
                   OutlinedButton(
                     onPressed: () async {
-                      await widget.transactionController
-                          .fetchTransactionById(widget.id);
+                      await widget.transactionController.fetchTransactionById(
+                        widget.id,
+                      );
                     },
                     child: const Text('Print'),
                   ),
                   ElevatedButton(
                     onPressed: () {
-                      Get.offNamed('/cashier');
+                      // Reset data transaksi
+                      final transactionController =
+                          Get.find<TransactionController>();
+                      transactionController
+                          .clearTransaction(); // Bikin method ini
+                      transactionController.amountPaid.value = 0;
+
+                      // Navigate dengan hapus semua kecuali main
+                      Get.offNamedUntil(
+                        '/cashier',
+                        ModalRoute.withName('/main'),
+                      );
                     },
                     child: const Text('Confirm Payment'),
                   ),

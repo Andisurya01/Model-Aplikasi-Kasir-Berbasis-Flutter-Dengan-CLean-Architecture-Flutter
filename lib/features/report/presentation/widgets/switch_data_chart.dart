@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:project_skripsi/core/constant/colors.dart';
-import 'package:project_skripsi/features/report/presentation/controllers/report_controller.dart';
+import '../controllers/report_controller.dart';
 
 class SwitchDataChart extends StatefulWidget {
   SwitchDataChart({

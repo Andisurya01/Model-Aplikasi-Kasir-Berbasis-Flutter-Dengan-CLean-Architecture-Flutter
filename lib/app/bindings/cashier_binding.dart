@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:get/get.dart';
 import 'package:project_skripsi/core/constant/crucial.dart';
+import 'package:project_skripsi/core/services/local_storage_service.dart';
 import 'package:project_skripsi/features/cashier/data/datasources/category_api.dart';
 import 'package:project_skripsi/features/cashier/data/datasources/product_api.dart';
 import 'package:project_skripsi/features/cashier/data/datasources/transaction_api.dart';
@@ -10,6 +11,7 @@ import 'package:project_skripsi/features/cashier/data/repositories/api_transacti
 import 'package:project_skripsi/features/cashier/domain/repositories/category_repository.dart';
 import 'package:project_skripsi/features/cashier/domain/repositories/product_repository.dart';
 import 'package:project_skripsi/features/cashier/domain/repositories/transaction_repository.dart';
+import 'package:project_skripsi/features/cashier/domain/usecases/create_cash_transaction.dart';
 import 'package:project_skripsi/features/cashier/domain/usecases/create_transaction.dart';
 import 'package:project_skripsi/features/cashier/domain/usecases/get_categories.dart';
 import 'package:project_skripsi/features/cashier/domain/usecases/get_pending_transaction.dart';
@@ -30,7 +32,7 @@ class CashierBinding extends Bindings {
       fenix: true,
     );
     Get.lazyPut<TransactionApi>(
-      () => TransactionApi(Get.find<Dio>()),
+      () => TransactionApi(Get.find<Dio>(), Get.find<LocalStorageService>()),
       fenix: true,
     );
 
@@ -52,6 +54,10 @@ class CashierBinding extends Bindings {
     Get.lazyPut(() => GetProducts(Get.find<ProductRepository>()), fenix: true);
     Get.lazyPut(
       () => CreateTransaction(Get.find<TransactionRepository>()),
+      fenix: true,
+    );
+    Get.lazyPut(
+      () => CreateCashTransaction(Get.find<TransactionRepository>()),
       fenix: true,
     );
     Get.lazyPut(
@@ -87,6 +93,7 @@ class CashierBinding extends Bindings {
         Get.find<CreateTransaction>(),
         Get.find<GetTransactionById>(),
         Get.find<GetPendingTransaction>(),
+        Get.find<CreateCashTransaction>(),
       ),
       fenix: true,
     );

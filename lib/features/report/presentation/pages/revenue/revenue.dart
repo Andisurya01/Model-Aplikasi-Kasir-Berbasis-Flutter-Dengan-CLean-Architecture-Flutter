@@ -3,9 +3,9 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:project_skripsi/core/constant/colors.dart';
-import 'package:project_skripsi/features/dashboard/presentation/controllers/dashboard_controller.dart';
-import 'package:project_skripsi/features/report/presentation/controllers/report_controller.dart';
-import 'package:project_skripsi/features/report/presentation/widgets/date_picker_range.dart';
+import '../../../../dashboard/presentation/controllers/dashboard_controller.dart';
+import '../../controllers/report_controller.dart';
+import '../../widgets/date_picker_range.dart';
 
 class RevenueReport extends StatelessWidget {
   const RevenueReport({super.key});

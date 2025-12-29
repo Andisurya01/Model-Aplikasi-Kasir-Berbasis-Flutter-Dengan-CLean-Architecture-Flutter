@@ -1,5 +1,5 @@
-import 'package:project_skripsi/features/report/domain/entities/reports.dart';
-import 'package:project_skripsi/features/report/domain/repositories/report_repository.dart';
+import '../../entities/reports.dart';
+import '../../repositories/report_repository.dart';
 
 class GetTotalRevenue {
   final ReportRepository repository;

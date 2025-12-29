@@ -3,7 +3,7 @@ import 'package:get/get.dart';
 import 'package:project_skripsi/core/constant/colors.dart';
 import 'package:project_skripsi/core/widgets/password_field.dart';
 import 'package:project_skripsi/core/widgets/text_field.dart';
-import 'package:project_skripsi/features/auth/presentation/controllers/auth_controller.dart';
+import '../controllers/auth_controller.dart';
 
 class LoginPage extends StatelessWidget {
   LoginPage({super.key});

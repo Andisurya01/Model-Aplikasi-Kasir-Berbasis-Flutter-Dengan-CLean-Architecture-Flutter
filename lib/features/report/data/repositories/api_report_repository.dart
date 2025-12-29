@@ -1,7 +1,7 @@
-import 'package:project_skripsi/features/report/data/datasources/report_api.dart';
-import 'package:project_skripsi/features/report/data/models/report_model.dart';
-import 'package:project_skripsi/features/report/domain/entities/reports.dart';
-import 'package:project_skripsi/features/report/domain/repositories/report_repository.dart';
+import '../datasources/report_api.dart';
+import '../models/report_model.dart';
+import '../../domain/entities/reports.dart';
+import '../../domain/repositories/report_repository.dart';
 
 class ApiReportRepository implements ReportRepository{
   ApiReportRepository(this.api);

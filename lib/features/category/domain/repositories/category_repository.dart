@@ -1,4 +1,4 @@
-import 'package:project_skripsi/features/category/domain/entities/category_entity.dart';
+import '../entities/category_entity.dart';
 
 abstract class CategoryRepository {
   Future<List<CategoryEntity>> fetchCategories();

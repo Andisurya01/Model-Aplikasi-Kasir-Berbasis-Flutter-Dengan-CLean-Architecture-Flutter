@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:project_skripsi/core/constant/colors.dart';
+import 'package:project_skripsi/core/services/local_storage_service.dart';
 import 'package:project_skripsi/features/auth/presentation/controllers/auth_controller.dart';
 
 class SideBar extends StatefulWidget {
@@ -15,29 +16,48 @@ class _SideBarState extends State<SideBar> {
   bool isReportExpanded = false;
   int selectedMenu = 0;
   int? selectedReportSubMenu;
+  String? role;
+
+  LocalStorageService localStorage = Get.find<LocalStorageService>();
 
   AuthController authController = Get.find<AuthController>();
 
-  final menuList = [
+  @override
+  void initState() {
+    super.initState();
+    role = localStorage.getRole();
+    print(role);
+  }
+
+  final List<Map<String, dynamic>> allMenuList = [
     {'icon': Icons.home_max_outlined, 'title': 'Home', 'route': '/main'},
     {
       'icon': Icons.inventory_2_outlined,
       'title': 'Inventory',
       'route': '/inventory',
+      'adminOnly': true,
     },
-    {'icon': Icons.bar_chart_rounded, 'title': 'Report', 'route': null},
+    {
+      'icon': Icons.bar_chart_rounded,
+      'title': 'Report',
+      'route': null,
+      'adminOnly': true,
+    },
     {
       'icon': Icons.category_outlined,
       'title': 'Category',
       'route': '/category',
+      'adminOnly': true,
     },
-    {
-      'icon': Icons.history_rounded,
-      'title': 'Transaction',
-      'route': '/transaction',
-    },
-    {'icon': Icons.person_outline_rounded, 'title': 'User', 'route': '/user'},
   ];
+
+  List<Map<String, dynamic>> get menuList {
+    if (role == 'ADMIN') {
+      return allMenuList;
+    }
+
+    return allMenuList.where((menu) => menu['adminOnly'] != true).toList();
+  }
 
   final reportSubMenu = [
     {
@@ -50,11 +70,11 @@ class _SideBarState extends State<SideBar> {
       'title': 'Product',
       'route': '/report/product',
     },
-    {
-      'icon': Icons.inventory,
-      'title': 'Inventory',
-      'route': '/report/inventory',
-    },
+    // {
+    //   'icon': Icons.inventory,
+    //   'title': 'Inventory',
+    //   'route': '/report/inventory',
+    // },
   ];
 
   @override

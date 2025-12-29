@@ -3,7 +3,7 @@ import 'package:get/get.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
 import 'package:project_skripsi/core/constant/colors.dart';
 import 'package:project_skripsi/core/utils/validator/validator_input.dart';
-import 'package:project_skripsi/features/auth/presentation/controllers/auth_controller.dart';
+import '../controllers/auth_controller.dart';
 
 class OtpPage extends StatelessWidget {
   final controller = Get.find<AuthController>();

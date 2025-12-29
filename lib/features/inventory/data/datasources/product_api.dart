@@ -2,8 +2,8 @@ import 'dart:io';
 
 import 'package:dio/dio.dart';
 import 'package:project_skripsi/core/utils/api_failure.dart';
-import 'package:project_skripsi/features/inventory/data/models/product.dart';
-import 'package:project_skripsi/features/inventory/domain/entities/product.dart';
+import '../models/product.dart';
+import '../../domain/entities/product.dart';
 
 class ProductApiInventory {
   ProductApiInventory(this._dio);
@@ -19,22 +19,58 @@ class ProductApiInventory {
     }
   }
 
-  Future<Map<String, dynamic>> createProduct(
-    Map<String, dynamic> body, {
-    File? imageFile,
-  }) async {
-    final form = FormData.fromMap({
-      ...body,
-      if (imageFile != null)
-        'image': await MultipartFile.fromFile(
-          imageFile.path,
-          filename: imageFile.path.split('/').last,
-        ),
-    });
+  Future<InventoryProductModel> createProduct(
+    InventoryProductModel product,
+  ) async {
+    try {
+      print('Creating product: ${product.name}');
+      print('Image file: ${product.imageFile?.path}');
 
-    final response = await _dio.post('/products', data: form);
-    print("DEBUG: API create product response: ${response.data}");
-    return response.data;
+      final form = await product.toFormData();
+
+      // Debug FormData
+      print('FormData fields:');
+      for (var field in form.fields) {
+        print('  ${field.key}: ${field.value}');
+      }
+      for (var file in form.files) {
+        print('  ${file.key}: ${file.value.filename}');
+      }
+
+      final response = await _dio.post(
+        '/products',
+        data: form,
+        options: Options(headers: {'Content-Type': 'multipart/form-data'}),
+      );
+
+      if (response.statusCode == 201 || response.statusCode == 200) {
+        print('Product created successfully');
+        return InventoryProductModel.fromJson(response.data);
+      } else {
+        throw ApiFailure(
+          response.data["message"] ?? "Unexpected error",
+          statusCode: response.statusCode,
+        );
+      }
+    } on DioException catch (e) {
+      print('DioException: ${e.message}');
+      print('Response: ${e.response?.data}');
+
+      String message = 'Terjadi kesalahan. Coba lagi.';
+      final status = e.response?.statusCode;
+      final data = e.response?.data;
+
+      if (data is Map && data['message'] != null) {
+        message = data['message'].toString();
+      } else if (e.message != null) {
+        message = e.message!;
+      }
+
+      throw ApiFailure(message, statusCode: status);
+    } catch (e) {
+      print('Unexpected error: $e');
+      throw ApiFailure('Gagal terhubung ke server');
+    }
   }
 
   Future<InventoryProductModel> changeStatus(String id) async {
@@ -71,20 +107,32 @@ class ProductApiInventory {
     print("🟡 UpdateProduct API call: ${product.id}");
 
     try {
-      print("Product data to update: ${product.name}");
+      print("Product data to update: ${product.price}");
       // gunakan toFormData dari model
       final form = await product.toFormData();
+      // // Debug FormData
+      // print('FormData fields:');
+      // for (var field in form.fields) {
+      //   print('  ${field.key}: ${field.value}');
+      // }
+      // for (var file in form.files) {
+      //   print('  ${file.key}: ${file.value.filename}');
+      // }
+      final response = await _dio.put(
+        '/products/${product.id}',
+        data: form,
+        options: Options(headers: {'Content-Type': 'multipart/form-data'}),
+      );
 
-      final r = await _dio.put('/products/${product.id}', data: form);
+      print('tes');
 
-      print("✅ API Response: ${r.data}");
-
-      if (r.statusCode == 200) {
-        return InventoryProductModel.fromJson(r.data);
+      if (response.statusCode == 201 || response.statusCode == 200) {
+        print('Product created successfully');
+        return InventoryProductModel.fromJson(response.data);
       } else {
         throw ApiFailure(
-          r.data["message"] ?? "Unexpected error",
-          statusCode: r.statusCode,
+          response.data["message"] ?? "Unexpected error",
+          statusCode: response.statusCode,
         );
       }
     } on DioException catch (e) {
@@ -104,10 +152,10 @@ class ProductApiInventory {
     }
   }
 
-  Future<InventoryProduct> getProductById(String id) async {
+  Future<dynamic> getProductById(String id) async {
     try {
       final response = await _dio.get('/products/$id');
-      return InventoryProductModel.fromJson(response.data);
+      return response.data;
     } on DioException catch (e) {
       print("DEBUG: Dio error $e");
       // Ambil pesan dari body API kalau ada
@@ -159,24 +207,18 @@ class ProductApiInventory {
     }
   }
 
-  Future<List<InventoryProductModel>> getProductsByCategoryAndSearchInventory(
+  Future<List<dynamic>> getProductsByCategoryAndSearchInventory(
     String category,
     String searchQuery,
   ) async {
-    print(
-      "DEBUG: getProductsByCategoryAndSearch called with category=$category, searchQuery=$searchQuery",
-    );
     try {
-      print("DEBUG: Fetching products from API ${_dio.options.baseUrl}");
       final response = await _dio.post(
         "/products/inventory/search",
         queryParameters: {"category": category, "search": searchQuery},
       );
       print("DEBUG: Dio response ${response.data}");
       if (response.statusCode == 200 || response.statusCode == 201) {
-        return (response.data as List)
-            .map((item) => InventoryProductModel.fromJson(item))
-            .toList();
+        return response.data;
       } else {
         throw ApiFailure(
           response.data["message"] ?? "Unexpected error",

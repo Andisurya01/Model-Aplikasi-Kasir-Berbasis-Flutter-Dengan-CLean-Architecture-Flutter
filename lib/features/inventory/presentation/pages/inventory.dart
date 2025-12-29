@@ -4,7 +4,7 @@ import 'package:project_skripsi/core/constant/colors.dart';
 import 'package:project_skripsi/core/constant/crucial.dart';
 import 'package:project_skripsi/core/widgets/category_list.dart';
 import 'package:project_skripsi/core/widgets/search_input.dart';
-import 'package:project_skripsi/features/inventory/presentation/widgets/product_card.dart';
+import '../widgets/product_card.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 import '../controllers/inventory_controller.dart';
 
@@ -146,7 +146,6 @@ class Inventory extends StatelessWidget {
                 );
               }
               if (controller.products.isEmpty) {
-                print("No products found");
                 return Expanded(
                   child: Center(
                     child: Text(
@@ -166,12 +165,11 @@ class Inventory extends StatelessWidget {
                     final product = controller.products[index];
                     print(product);
                     return ProductCard(
-                      imageUrl:
-                          "${AppCrucial.baseImageUrl}uploads/1755537440467-759272933.png",
+                      imageUrl: "${AppCrucial.baseImageUrl}${product.imageUrl}",
                       name: product.name ?? '',
                       stock: product.stock ?? 0,
                       price: product.price?.toString() ?? '0',
-                      category: product.category?.name ?? 'Uncategorized',
+                      category: product.category?.name ?? 'category',
                       isActive: product.isActive ?? false,
                       onDetail: () {
                         // Navigate to product detail page

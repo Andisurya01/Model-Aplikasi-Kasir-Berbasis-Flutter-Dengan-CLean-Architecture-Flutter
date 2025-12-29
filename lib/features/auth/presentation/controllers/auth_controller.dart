@@ -2,13 +2,13 @@ import 'package:get/get.dart';
 import 'package:project_skripsi/core/constant/feedback.dart';
 import 'package:project_skripsi/core/services/local_storage_service.dart';
 import 'package:project_skripsi/core/utils/api_failure.dart';
-import 'package:project_skripsi/features/auth/domain/entities/auth.dart';
-import 'package:project_skripsi/features/auth/domain/entities/otp.dart';
-import 'package:project_skripsi/features/auth/domain/usecase/checking_is_user_exist.dart';
-import 'package:project_skripsi/features/auth/domain/usecase/login.dart';
-import 'package:project_skripsi/features/auth/domain/usecase/request_otp.dart';
-import 'package:project_skripsi/features/auth/domain/usecase/reset_password.dart';
-import 'package:project_skripsi/features/auth/domain/usecase/verify_otp.dart';
+import '../../domain/entities/auth.dart';
+import '../../domain/entities/otp.dart';
+import '../../domain/usecase/checking_is_user_exist.dart';
+import '../../domain/usecase/login.dart';
+import '../../domain/usecase/request_otp.dart';
+import '../../domain/usecase/reset_password.dart';
+import '../../domain/usecase/verify_otp.dart';
 
 class AuthController extends GetxController {
   final LocalStorageService storage;
@@ -42,8 +42,6 @@ class AuthController extends GetxController {
   void checkToken() {
     final token = storage.getToken();
     final loggedIn = storage.isLoggedIn();
-    print(token);
-    print(loggedIn);
     if (token != null && loggedIn) {
       isLoggedIn.value = true;
     }
@@ -52,28 +50,27 @@ class AuthController extends GetxController {
   void login(String email, String password) async {
     isLoading.value = true;
     try {
-      final auth = await loginUseCase.call(
+      final auth = await loginUseCase(
         Auth(email: email, password: password),
       );
+    print("hitttt ${auth.role}");
 
       if (auth.status == 'LOGIN SUCCESS') {
         await storage.saveToken(auth.token!);
         await storage.setLoggedIn(true);
+        await storage.saveRole(auth.role!);
         isLoggedIn.value = true;
         Get.offAllNamed('/main');
       } else {
-        // backend balikin 200 tapi status gagal
         errorMessage.value = auth.message ?? 'Login gagal';
       }
     } on ApiFailure catch (e) {
-      // ini nangkap error dari Dio (401, 404, dll)
       AppFeedback.showDialog(
         title: "Error ${e.statusCode ?? ""}",
         message: e.message,
       );
       errorMessage.value = e.message;
     } catch (e) {
-      // fallback kalau ada error lain
       errorMessage.value = 'Terjadi kesalahan tidak terduga';
     } finally {
       isLoading.value = false;
@@ -125,9 +122,9 @@ class AuthController extends GetxController {
     try {
       final otpEntity = OtpEntity(email: email.value, code: otp.value);
       final result = await verifyOtpUsecase(otpEntity);
-
+      print(result.status);
       Get.snackbar("Success", result.message ?? "OTP verified!");
-      Get.toNamed("/reset_password"); // atau redirect ke halaman reset password
+      Get.offNamed("/reset_password");
     } on ApiFailure catch (e) {
       AppFeedback.showDialog(
         title: "Error ${e.statusCode ?? ""}",
@@ -143,10 +140,11 @@ class AuthController extends GetxController {
   Future<void> resetPassword(String password) async {
     isLoading.value = true;
     try {
+      print("${email.value}${password}");
       final result = await resetPasswordUsecase(
         Auth(email: email.value, password: password),
       );
-      print(result.status);
+      print(result.statusCode);
       if (result.status == "PASSWORD RESET SUCCESS") {
         Get.snackbar("Success", result.message ?? "Password reset successful!");
         Get.offAllNamed('/login');

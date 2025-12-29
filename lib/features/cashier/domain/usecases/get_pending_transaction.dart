@@ -1,5 +1,5 @@
-import 'package:project_skripsi/features/cashier/domain/entities/transaction.dart';
-import 'package:project_skripsi/features/cashier/domain/repositories/transaction_repository.dart';
+import '../entities/transaction.dart';
+import '../repositories/transaction_repository.dart';
 
 class GetPendingTransaction {
   final TransactionRepository repository;

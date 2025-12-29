@@ -1,5 +1,5 @@
-import 'package:project_skripsi/features/cashier/domain/entities/category.dart';
-import 'package:project_skripsi/features/cashier/domain/repositories/category_repository.dart';
+import '../entities/category.dart';
+import '../repositories/category_repository.dart';
 
 class GetCategoriesCashier {
   final CategoryRepositoryCashier _repository;

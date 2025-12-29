@@ -4,9 +4,10 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:project_skripsi/core/constant/constant.dart';
+import 'package:project_skripsi/core/utils/formater.dart';
 import 'package:project_skripsi/core/widgets/side_bar.dart';
-import 'package:project_skripsi/features/dashboard/presentation/controllers/dashboard_controller.dart';
-import 'package:project_skripsi/features/dashboard/presentation/widgets/custom_carousel.dart';
+import '../controllers/dashboard_controller.dart';
+import '../widgets/custom_carousel.dart';
 
 class Home extends StatefulWidget {
   const Home({super.key});
@@ -50,8 +51,11 @@ class _HomeState extends State<Home> {
   @override
   Widget build(BuildContext context) {
     return Obx(() {
-      final revenue = controller.revenueToday.value;
-      // print('Revenue today: $revenue');
+      
+      var revenue = controller.revenueToday.value;
+      ever(controller.revenueToday, (value) {
+        revenue = value;
+      });
       return Scaffold(
         body: Stack(
           children: [
@@ -94,7 +98,7 @@ class _HomeState extends State<Home> {
                       ),
 
                       Text(
-                        "Rp. $revenue",
+                        formatRupiah(revenue),
                         style: Theme.of(
                           context,
                         ).textTheme.displayLarge?.copyWith(

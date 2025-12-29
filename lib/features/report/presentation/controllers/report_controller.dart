@@ -3,14 +3,14 @@ import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:project_skripsi/core/constant/colors.dart';
 import 'package:project_skripsi/core/utils/api_failure.dart';
-import 'package:project_skripsi/features/report/domain/entities/reports.dart';
-import 'package:project_skripsi/features/report/domain/usecase/products/get_best_seller_products.dart';
-import 'package:project_skripsi/features/report/domain/usecase/products/get_slow_moving_products.dart';
-import 'package:project_skripsi/features/report/domain/usecase/revenue/get_cash_revenue.dart';
-import 'package:project_skripsi/features/report/domain/usecase/revenue/get_non_cash_revenue.dart';
-import 'package:project_skripsi/features/report/domain/usecase/products/get_top_products_by_revenue.dart';
-import 'package:project_skripsi/features/report/domain/usecase/revenue/get_summary_revenue.dart';
-import 'package:project_skripsi/features/report/domain/usecase/revenue/get_total_revenue.dart';
+import '../../domain/usecase/products/get_best_seller_products.dart';
+import '../../domain/usecase/products/get_slow_moving_products.dart';
+import '../../domain/entities/reports.dart';
+import '../../domain/usecase/revenue/get_cash_revenue.dart';
+import '../../domain/usecase/revenue/get_non_cash_revenue.dart';
+import '../../domain/usecase/products/get_top_products_by_revenue.dart';
+import '../../domain/usecase/revenue/get_summary_revenue.dart';
+import '../../domain/usecase/revenue/get_total_revenue.dart';
 
 class ReportController extends GetxController {
   ReportController(
@@ -43,7 +43,7 @@ class ReportController extends GetxController {
 
   // Date Range
   final startDate = '2024-09-1'.obs;
-  final endDate = '2025-09-26'.obs;
+  final endDate = '2026-09-26'.obs;
   final tesStartDate = DateTime.now().obs;
   final tesEndDate = DateTime.now().obs;
   final now = DateTime.now().obs;

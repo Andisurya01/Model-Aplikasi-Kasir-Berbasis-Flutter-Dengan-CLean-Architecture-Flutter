@@ -1,6 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:project_skripsi/core/utils/api_failure.dart';
-import 'package:project_skripsi/features/report/data/models/report_model.dart';
+import '../models/report_model.dart';
 
 class ReportApi {
   final Dio dio;
@@ -317,5 +317,6 @@ class ReportApi {
     } catch (_) {
       throw ApiFailure('Gagal terhubung ke server');
     }
+    
   }
 }

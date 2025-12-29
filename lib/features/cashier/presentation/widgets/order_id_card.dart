@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:project_skripsi/core/constant/colors.dart';
+import 'package:project_skripsi/core/utils/formater.dart';
 
 class OrderIdCard extends StatefulWidget {
   final String? orderId;
@@ -100,7 +101,7 @@ class _OrderIdCardState extends State<OrderIdCard> {
                   ),
                   Text(
                     widget.dateTime != null
-                        ? widget.dateTime!
+                        ? formatDateDetail(widget.dateTime)
                         : "",
                     style: Theme.of(context).textTheme.titleSmall?.copyWith(
                       color: AppColors.textColorPrimary,

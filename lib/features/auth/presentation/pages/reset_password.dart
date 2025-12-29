@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:project_skripsi/core/constant/colors.dart';
 import 'package:project_skripsi/core/widgets/password_field.dart';
-import 'package:project_skripsi/features/auth/presentation/controllers/auth_controller.dart';
+import '../controllers/auth_controller.dart';
 
 class ResetPasswordPage extends StatelessWidget {
   ResetPasswordPage({super.key});
@@ -26,7 +26,7 @@ class ResetPasswordPage extends StatelessWidget {
 
                   children: [
                     Text(
-                      "I will send a password reset to the email address you provided.",
+                      "Insert new password",
                       style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                         color: AppColors.textColorPrimary,
                       ),
@@ -50,7 +50,7 @@ class ResetPasswordPage extends StatelessWidget {
                           ? const CircularProgressIndicator(
                               color: Colors.white,
                             )
-                          : const Text("Get OTP"),
+                          : const Text("Change Password"),
                     ),
                   ],
                 ),
@@ -75,16 +75,16 @@ class ResetPasswordPage extends StatelessWidget {
             //       ],
             //     ),
             //   ),
-            Positioned(
-              top: 40,
-              left: 16,
-              child: IconButton(
-                icon: const Icon(Icons.arrow_back_ios_new_rounded),
-                onPressed: () {
-                  Get.back();
-                },
-              ),
-            ),
+            // Positioned(
+            //   top: 40,
+            //   left: 16,
+            //   child: IconButton(
+            //     icon: const Icon(Icons.arrow_back_ios_new_rounded),
+            //     onPressed: () {
+            //       Get.back();
+            //     },
+            //   ),
+            // ),
           ],
         ),
       ),

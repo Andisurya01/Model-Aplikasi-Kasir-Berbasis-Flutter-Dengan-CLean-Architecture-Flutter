@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 import 'package:project_skripsi/core/constant/colors.dart';
-import 'package:project_skripsi/features/inventory/presentation/controllers/detail_product_inventory_controller.dart';
+import '../controllers/detail_product_inventory_controller.dart';
 
 class ModalAddStock extends StatefulWidget {
   ModalAddStock({super.key});

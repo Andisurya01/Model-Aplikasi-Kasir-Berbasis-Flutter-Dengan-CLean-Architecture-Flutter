@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:project_skripsi/features/cashier/presentation/controllers/transaction_controller.dart';
+import '../controllers/transaction_controller.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 class PaymentWebView extends StatefulWidget {
   final String paymentUrl;

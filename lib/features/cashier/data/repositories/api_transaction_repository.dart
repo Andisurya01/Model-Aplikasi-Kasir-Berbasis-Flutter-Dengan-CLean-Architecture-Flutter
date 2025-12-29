@@ -17,10 +17,24 @@ class ApiTransactionRepository implements TransactionRepository {
     );
 
     final result = await api.createTransaction(model);
-    print("Transaction created: ${result.id}");
-    return result; // langsung return TransactionModel (extends Transaction)
+    return result;
   }
 
+  @override
+  Future<Transaction> createCashTransaction(Transaction transaction) async {
+    final model = TransactionModel(
+      paymentType: transaction.paymentType,
+      discount: transaction.discount,
+      amountPaid: transaction.amountPaid,
+      items: transaction.items,
+    );
+
+    final result = await api.createCashTransaction(model);
+    print("Cash Transaction Result in repoimplmnt: ${result.toJson()}");
+    return result;
+  }
+
+  @override
   Future<TransactionModel> getTransactionById(String id) {
     return api.getTransactionById(id);
   }

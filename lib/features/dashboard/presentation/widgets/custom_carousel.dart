@@ -2,7 +2,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:project_skripsi/core/constant/colors.dart';
-import 'package:project_skripsi/features/dashboard/presentation/controllers/dashboard_controller.dart';
+import '../controllers/dashboard_controller.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
 class CustomCarousel extends StatefulWidget {

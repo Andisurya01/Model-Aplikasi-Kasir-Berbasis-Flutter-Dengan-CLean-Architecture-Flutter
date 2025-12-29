@@ -1,5 +1,5 @@
-import 'package:project_skripsi/features/auth/domain/entities/auth.dart';
-import 'package:project_skripsi/features/auth/domain/entities/otp.dart';
+import '../entities/auth.dart';
+import '../entities/otp.dart';
 
 abstract class AuthRepository {
   Future<Auth> login(Auth auth);

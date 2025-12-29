@@ -1,4 +1,4 @@
-import 'package:project_skripsi/features/cashier/domain/entities/category.dart';
+import '../../domain/entities/category.dart';
 
 class CategoryModelCashier extends Category {
   CategoryModelCashier({required super.id, required super.name});

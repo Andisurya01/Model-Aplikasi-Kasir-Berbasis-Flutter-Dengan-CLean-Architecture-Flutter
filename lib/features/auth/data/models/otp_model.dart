@@ -1,4 +1,4 @@
-import 'package:project_skripsi/features/auth/domain/entities/otp.dart';
+import '../../domain/entities/otp.dart';
 
 class OtpModel extends OtpEntity {
   OtpModel({super.email, super.code, required super.status, super.message});

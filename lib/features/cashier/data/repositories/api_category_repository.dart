@@ -1,7 +1,7 @@
-import 'package:project_skripsi/features/cashier/data/datasources/category_api.dart';
-import 'package:project_skripsi/features/cashier/data/models/category_model.dart';
-import 'package:project_skripsi/features/cashier/domain/entities/category.dart';
-import 'package:project_skripsi/features/cashier/domain/repositories/category_repository.dart';
+import '../datasources/category_api.dart';
+import '../models/category_model.dart';
+import '../../domain/entities/category.dart';
+import '../../domain/repositories/category_repository.dart';
 
 class ApiCategoryRepositoryCashier implements CategoryRepositoryCashier {
   final CategoryApiCashier _categoryApi;

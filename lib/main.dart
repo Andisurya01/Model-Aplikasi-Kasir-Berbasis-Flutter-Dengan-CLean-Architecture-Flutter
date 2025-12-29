@@ -13,9 +13,11 @@ import 'package:project_skripsi/core/theme/theme.dart';
 import 'package:project_skripsi/features/auth/presentation/pages/email_verification.dart';
 import 'package:project_skripsi/features/auth/presentation/pages/login.dart';
 import 'package:project_skripsi/features/auth/presentation/pages/otp.dart';
+import 'package:project_skripsi/features/auth/presentation/pages/reset_password.dart';
 import 'package:project_skripsi/features/cashier/presentation/page/ProductGrid.dart';
 import 'package:project_skripsi/features/cashier/presentation/page/detail_payment.dart';
 import 'package:project_skripsi/features/cashier/presentation/page/history_transaction.dart';
+import 'package:project_skripsi/features/cashier/presentation/page/payment_cash.dart';
 import 'package:project_skripsi/features/category/presentation/pages/category.dart';
 import 'package:project_skripsi/features/inventory/presentation/pages/create_product.dart';
 import 'package:project_skripsi/features/inventory/presentation/pages/detail_product.dart';
@@ -56,17 +58,17 @@ class MainApp extends StatelessWidget {
         GetPage(
           name: '/main',
           page: () => Home(),
-          bindings: [DashboardBinding(), CashierBinding(), InventoryBinding()],
+          bindings: [DashboardBinding(),CategoryBinding(), CashierBinding(), InventoryBinding(), AuthBinding()],
         ),
         GetPage(
           name: '/inventory',
           page: () => const Inventory(),
-          bindings: [InventoryBinding(), CashierBinding()],
+          bindings: [InventoryBinding(), CashierBinding(), CategoryBinding()],
         ),
         GetPage(
           name: '/inventory/detail/:id',
           page: () => const DetailProductInventory(),
-          bindings: [InventoryBinding()],
+          bindings: [InventoryBinding(), CategoryBinding()],
         ),
         GetPage(
           name: '/inventory/create',
@@ -81,7 +83,7 @@ class MainApp extends StatelessWidget {
         GetPage(
           name: '/cashier',
           page: () => ProductGridPage(),
-          bindings: [CashierBinding(), AuthBinding()],
+          bindings: [CashierBinding(), AuthBinding(), CategoryBinding()],
         ),
         GetPage(
           name: '/history_transaction',
@@ -94,6 +96,11 @@ class MainApp extends StatelessWidget {
           binding: CashierBinding(),
         ),
         GetPage(
+          name: '/payment/cash',
+          page: () => PaymentCashPage(),
+          bindings : [CashierBinding(), AuthBinding()],
+        ),
+        GetPage(
           name: '/login',
           page: () => LoginPage(),
           binding: AuthBinding(),
@@ -104,6 +111,7 @@ class MainApp extends StatelessWidget {
           binding: AuthBinding(),
         ),
         GetPage(name: '/otp', page: () => OtpPage(), binding: AuthBinding()),
+        GetPage(name: '/reset_password', page: () => ResetPasswordPage(),binding: AuthBinding()),
         GetPage(
           name: '/report/revenue',
           page: () => RevenueReport(),
@@ -120,8 +128,8 @@ class MainApp extends StatelessWidget {
           page: () => const CategoryPage(),
           binding: CategoryBinding(),
         ),
+        
       ],
-      // Gunakan Obx untuk menampilkan halaman sesuai login
     );
   }
 }

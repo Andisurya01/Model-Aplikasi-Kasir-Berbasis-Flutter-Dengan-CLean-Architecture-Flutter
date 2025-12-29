@@ -4,8 +4,8 @@ import 'package:get/get.dart';
 import 'package:project_skripsi/core/constant/colors.dart';
 import 'package:project_skripsi/core/utils/formater.dart';
 import 'package:project_skripsi/core/widgets/pagination_widget.dart';
-import 'package:project_skripsi/features/cashier/presentation/controllers/transaction_controller.dart';
-import 'package:project_skripsi/features/cashier/presentation/widgets/transaction_history_card.dart';
+import '../controllers/transaction_controller.dart';
+import '../widgets/transaction_history_card.dart';
 
 class HistoryTransactionPage extends StatelessWidget {
   const HistoryTransactionPage({super.key});

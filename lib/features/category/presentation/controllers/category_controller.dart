@@ -1,9 +1,9 @@
 import 'package:get/get.dart';
 import 'package:project_skripsi/core/utils/api_failure.dart';
-import 'package:project_skripsi/features/category/domain/entities/category_entity.dart';
-import 'package:project_skripsi/features/category/domain/usecase/create_category.dart';
-import 'package:project_skripsi/features/category/domain/usecase/get_categories.dart';
-import 'package:project_skripsi/features/category/domain/usecase/update_category.dart';
+import '../../domain/entities/category_entity.dart';
+import '../../domain/usecase/create_category.dart';
+import '../../domain/usecase/get_categories.dart';
+import '../../domain/usecase/update_category.dart';
 
 class CategoryController extends GetxController {
   CategoryController(this.getCategories, this.updateCategory, this.createCategory);
