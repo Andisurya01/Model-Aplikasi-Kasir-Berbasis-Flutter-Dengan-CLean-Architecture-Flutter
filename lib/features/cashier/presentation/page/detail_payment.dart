@@ -73,14 +73,12 @@ class _DetailPaymentState extends State<DetailPayment> {
                   ),
                   ElevatedButton(
                     onPressed: () {
-                      // Reset data transaksi
                       final transactionController =
                           Get.find<TransactionController>();
                       transactionController
-                          .clearTransaction(); // Bikin method ini
+                          .clearTransaction();
                       transactionController.amountPaid.value = 0;
 
-                      // Navigate dengan hapus semua kecuali main
                       Get.offNamedUntil(
                         '/cashier',
                         ModalRoute.withName('/main'),

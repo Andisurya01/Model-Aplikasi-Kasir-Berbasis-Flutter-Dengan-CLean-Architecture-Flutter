@@ -107,6 +107,7 @@ class ButtonCart extends StatelessWidget {
                                     if (transactionController
                                         .cartItems
                                         .isNotEmpty) {
+                                      print(transactionController.cartItems);
                                       showDialog(
                                         context: context,
                                         builder: (_) {
@@ -123,7 +124,11 @@ class ButtonCart extends StatelessWidget {
                                           );
                                         },
                                       );
+                                    } else {
+                                      print("alah kosong");
+                                      print(transactionController.cartItems.length);
                                     }
+                                    ;
                                   },
                                   style: ElevatedButton.styleFrom(
                                     backgroundColor:
@@ -137,7 +142,6 @@ class ButtonCart extends StatelessWidget {
                             ),
                           ],
                         ),
-
                         const SizedBox(height: 16),
                       ],
                     ),

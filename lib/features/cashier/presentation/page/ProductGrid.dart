@@ -16,7 +16,8 @@ class ProductGridPage extends StatelessWidget {
 
   CashierProductController get controller =>
       Get.find<CashierProductController>();
-
+  TransactionController get transctionController =>
+      Get.find<TransactionController>();
   @override
   Widget build(BuildContext context) {
     return Scaffold(

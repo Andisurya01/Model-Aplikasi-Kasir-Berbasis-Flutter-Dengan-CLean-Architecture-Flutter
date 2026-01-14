@@ -39,9 +39,7 @@ class CashierProductController extends GetxController {
     isLoading.value = true;
     errorMessage.value = null;
     try {
-      print("Fetching products... : ${products}");
       products.assignAll(await getProducts());
-      print("Products fetched: ${products}");
     } catch (e) {
       errorMessage.value = 'Gagal memuat produk';
     } finally {
@@ -53,10 +51,7 @@ class CashierProductController extends GetxController {
     isLoading.value = true;
     errorMessage.value = null;
     try {
-      print("Fetching products by category and search... : ${products}");
-      print("Selected Category: ${selectedCategory.value}, Search Input: ${searchInput.value}");
       products.assignAll(await getProductsByCategoryAndSearch(selectedCategory.value, searchInput.value));
-      print("Products fetched: ${products}");
     } catch (e) {
       errorMessage.value = 'Gagal memuat produk';
     } finally {
@@ -67,10 +62,8 @@ class CashierProductController extends GetxController {
   void selectCategory(String categoryId) {
     if (selectedCategory.value == categoryId) {
       selectedCategory.value = "";
-      print("Category deselected : $categoryId");
     } else {
       selectedCategory.value = categoryId;
-      print("Category selected : $categoryId");
     }
   }
 

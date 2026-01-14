@@ -5,12 +5,11 @@ class DioProvider {
   static Dio create() {
     final dio = Dio(
       BaseOptions(
-        baseUrl: AppCrucial.baseUrl, // BASE_URL
+        baseUrl: AppCrucial.baseUrl,
         connectTimeout: const Duration(seconds: 10),
         receiveTimeout: const Duration(seconds: 10),
       ),
     );
-    // Logging ringan (opsional, tetap minimal lib karena bawaan Dio)
     dio.interceptors.add(LogInterceptor(responseBody: false));
     return dio;
   }

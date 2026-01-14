@@ -34,7 +34,6 @@ class CategoryController extends GetxController {
         selectedCategory.value = categories.first.id;
       }
     } catch (e) {
-      // Handle error appropriately, e.g., logging or showing a message
       print('Error fetching categories: $e');
     } finally {
       isLoading.value = false;
@@ -47,7 +46,6 @@ class CategoryController extends GetxController {
       await fetchCategories();
       isEditCategory.value = false;
     } on ApiFailure catch (e) {
-      // Handle error appropriately, e.g., logging or showing a message
       print('Error updating category: $e');
     } catch (e) {
       print('Unexpected error: $e');
@@ -60,7 +58,6 @@ class CategoryController extends GetxController {
       await fetchCategories();
       isAddCategory.value = false;
     } on ApiFailure catch (e) {
-      // Handle error appropriately, e.g., logging or showing a message
       print('Error creating category: $e');
     } catch (e) {
       print('Unexpected error: $e');

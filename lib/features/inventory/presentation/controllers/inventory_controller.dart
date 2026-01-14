@@ -202,7 +202,8 @@ class InventoryController extends GetxController {
       );
 
       print("✅ Product updated: ${result.id}, active=${result.isActive}");
-      Get.back();
+      // Get.toNamed('/inventory/detail/${id}');
+      Get.toNamed('/inventory}');
       Get.snackbar("Success", "Product updated!");
     } on ApiFailure catch (e) {
       Get.defaultDialog(
@@ -219,7 +220,6 @@ class InventoryController extends GetxController {
     } catch (e) {
       Get.defaultDialog(title: "Unexpected Error", middleText: e.toString());
     } finally {
-      // reset form supaya siap dipakai lagi
       nameCtrl.value = "";
       descCtrl.value = "";
       priceCtrl.value = 0;

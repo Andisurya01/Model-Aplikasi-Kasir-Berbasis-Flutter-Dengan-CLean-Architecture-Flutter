@@ -89,7 +89,6 @@ class TransactionController extends GetxController {
     amountPaid.value = 0;
     transactionId.value = '';
     transaction.value = null;
-    // Clear cart items juga
     cartItems.clear();
   }
 
