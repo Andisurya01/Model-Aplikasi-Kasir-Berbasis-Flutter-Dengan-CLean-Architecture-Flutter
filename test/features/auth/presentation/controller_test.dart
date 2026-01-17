@@ -121,7 +121,7 @@
 //           .thenThrow(Exception('Unexpected error'));
 
 //       // Act
-//       await controller.login(testEmail, testPassword);
+//        controller.login(testEmail, testPassword);
 
 //       // Assert - White Box: Validasi fallback error path
 //       expect(controller.errorMessage.value, equals('Terjadi kesalahan tidak terduga'));
@@ -134,7 +134,7 @@
 //           .thenThrow(ApiFailure('Error'));
 
 //       // Act
-//       await controller.login(testEmail, testPassword);
+//        controller.login(testEmail, testPassword);
 
 //       // Assert - White Box: Validasi cleanup logic
 //       expect(controller.isLoading.value, false);

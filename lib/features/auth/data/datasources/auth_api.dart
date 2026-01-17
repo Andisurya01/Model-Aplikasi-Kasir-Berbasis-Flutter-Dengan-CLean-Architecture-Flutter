@@ -10,7 +10,6 @@ class AuthApi {
   Future<dynamic> login(AuthModel authModel) async {
     try {
       final response = await dio.post('/auth/login', data: authModel.toJson());
-      print('test api${response.data['data']['user']}');
       return response.data;
     } on DioException catch (e) {
       String message = 'Terjadi kesalahan. Coba lagi.';

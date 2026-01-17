@@ -36,6 +36,7 @@ class DashboardController extends GetxController {
   }
 
   Future<void> fetchTopProducts() async {
+    isLoading.value = true;
     try {
       final products = await getTopProductUsecase(
         startDate: '2023-01-01',
@@ -45,6 +46,7 @@ class DashboardController extends GetxController {
       );
       print(topProducts);
       this.topProducts.value = products;
+      isLoading.value = false;
     } on ApiFailure catch (e) {
       Get.defaultDialog(
         title: "Error ${e.statusCode ?? ""}",
@@ -57,7 +59,7 @@ class DashboardController extends GetxController {
         ).textTheme.bodyMedium?.copyWith(color: AppColors.textColorPrimary),
         backgroundColor: AppColors.backgroundGrey,
       );
-      print('Error fetching top products: $e');
+      isLoading.value = false;
     } finally {
       isLoading.value = false;
     }
